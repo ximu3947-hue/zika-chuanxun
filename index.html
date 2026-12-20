@@ -224,8 +224,54 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
 <body class="theme-cream">
 <div class="app">
 
+  <!-- ===== 视图：TA 的主页 ===== -->
+  <section class="view active" id="viewProfile">
+    <div class="profile-cover" id="profileCover"></div>
+    <div class="profile-head">
+      <div class="profile-avatar" id="profileAvatar"></div>
+      <div class="pname" id="profileName">星回</div>
+      <div class="ptag" id="profileBio">今天的风很轻，想和你一起慢慢走。</div>
+      <div class="ptag" id="profileBio2">你在的时候，连星星都安静了一点。</div>
+      <div class="ploc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.2"/></svg><span id="profileCity">临空市</span></div>
+    </div>
+
+    <div class="clock-card">
+      <div class="clock-top">
+        <div>
+          <div class="clock-time" id="clockTime">12:26:18 AM</div>
+          <div class="clock-date" id="clockDate">2026/12/20</div>
+        </div>
+        <div class="clock-right">
+          <div class="hearts" id="clockHearts"><span class="heart on">♥</span><span class="heart on">♥</span><span class="heart off">♥</span></div>
+          <div class="weekday-en" id="clockWeekday">Sunday</div>
+        </div>
+      </div>
+      <div class="clock-name" id="clockName">星回</div>
+      <div class="week-row" id="weekRow"></div>
+    </div>
+
+    <div class="profile-lower">
+      <div class="polaroid">
+        <svg class="clip" viewBox="0 0 30 55" fill="none" stroke="#a9a9b2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v25a5 5 0 0 0 10 0V11a6.5 6.5 0 0 0-13 0v27"/><path d="M15 17v20"/></svg>
+        <div class="polaroid-img" id="polaroidImg"></div>
+        <div class="polaroid-cap" id="polaroidCap">我们的第一张小拍立得</div>
+      </div>
+      <div class="profile-icons">
+        <button class="pbtn" onclick="openSimple('wechat')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9.5L6 18v-2.5H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z"/></svg><span>微信</span></button>
+        <button class="pbtn" onclick="openSimple('moments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.5c2.1.1 3.7 1.5 4.2 3.8"/></svg><span>朋友圈</span></button>
+        <button class="pbtn" onclick="openMsg()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m4 7 8 6 8-6"/></svg><span>信箱</span></button>
+        <button class="pbtn" onclick="openSimple('music')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6l9-1.5v11.3"/><circle cx="6.5" cy="17.6" r="2.3"/><circle cx="15.5" cy="16" r="2.3"/></svg><span>网易云</span></button>
+      </div>
+    </div>
+
+    <div class="dots">
+      <span class="dot on" onclick="go('profile')"></span>
+      <span class="dot" onclick="go('home')"></span>
+    </div>
+  </section>
+
   <!-- ===== 视图：首页 ===== -->
-  <section class="view active" id="viewHome">
+  <section class="view" id="viewHome">
     <div class="hero-card">
       <div class="cover" id="homeCover"><span class="csticker">✦ MY OWN UNIVERSE ✦</span></div>
       <div class="hero-avatars">
@@ -294,54 +340,8 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
     </div>
 
     <div class="dots" style="margin-bottom:0">
-      <span class="dot on" onclick="go('home')"></span>
       <span class="dot" onclick="go('profile')"></span>
-    </div>
-  </section>
-
-  <!-- ===== 视图：TA 的主页 ===== -->
-  <section class="view" id="viewProfile">
-    <div class="profile-cover" id="profileCover"></div>
-    <div class="profile-head">
-      <div class="profile-avatar" id="profileAvatar"></div>
-      <div class="pname" id="profileName">星回</div>
-      <div class="ptag" id="profileBio">今天的风很轻，想和你一起慢慢走。</div>
-      <div class="ptag" id="profileBio2">你在的时候，连星星都安静了一点。</div>
-      <div class="ploc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.2"/></svg><span id="profileCity">临空市</span></div>
-    </div>
-
-    <div class="clock-card">
-      <div class="clock-top">
-        <div>
-          <div class="clock-time" id="clockTime">12:26:18 AM</div>
-          <div class="clock-date" id="clockDate">2026/12/20</div>
-        </div>
-        <div class="clock-right">
-          <div class="hearts" id="clockHearts"><span class="heart on">♥</span><span class="heart on">♥</span><span class="heart off">♥</span></div>
-          <div class="weekday-en" id="clockWeekday">Sunday</div>
-        </div>
-      </div>
-      <div class="clock-name" id="clockName">星回</div>
-      <div class="week-row" id="weekRow"></div>
-    </div>
-
-    <div class="profile-lower">
-      <div class="polaroid">
-        <svg class="clip" viewBox="0 0 30 55" fill="none" stroke="#a9a9b2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v25a5 5 0 0 0 10 0V11a6.5 6.5 0 0 0-13 0v27"/><path d="M15 17v20"/></svg>
-        <div class="polaroid-img" id="polaroidImg"></div>
-        <div class="polaroid-cap" id="polaroidCap">我们的第一张小拍立得</div>
-      </div>
-      <div class="profile-icons">
-        <button class="pbtn" onclick="openSimple('wechat')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9.5L6 18v-2.5H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z"/></svg><span>微信</span></button>
-        <button class="pbtn" onclick="openSimple('moments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.5c2.1.1 3.7 1.5 4.2 3.8"/></svg><span>朋友圈</span></button>
-        <button class="pbtn" onclick="openMsg()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m4 7 8 6 8-6"/></svg><span>信箱</span></button>
-        <button class="pbtn" onclick="openSimple('music')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6l9-1.5v11.3"/><circle cx="6.5" cy="17.6" r="2.3"/><circle cx="15.5" cy="16" r="2.3"/></svg><span>网易云</span></button>
-      </div>
-    </div>
-
-    <div class="dots">
-      <span class="dot" onclick="go('home')"></span>
-      <span class="dot on" onclick="go('profile')"></span>
+      <span class="dot on" onclick="go('home')"></span>
     </div>
   </section>
 
@@ -488,8 +488,8 @@ function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }cat
 let ALL = [];      // {id, text, custom}
 function buildAll(){
   ALL = [];
-  DEFAULT_CARDS.forEach((t,i)=>{ if(!S.hidden.includes(i)) ALL.push({id:"d"+i, text:t, custom:false}); });
   S.custom.forEach((t,i)=>{ ALL.push({id:"c"+i, text:t, custom:true}); });
+  DEFAULT_CARDS.forEach((t,i)=>{ if(!S.hidden.includes(i)) ALL.push({id:"d"+i, text:t, custom:false}); });
 }
 buildAll();
 
@@ -688,7 +688,7 @@ function delCard(id){
 function addCard(){
   const raw=$("newCardInput").value.trim(); if(!raw){ toast("先写一句字卡内容吧"); return; }
   const lines=raw.split(/\n+/).map(s=>s.trim()).filter(Boolean);
-  S.custom.push(...lines); saveState(); buildAll(); $("newCardInput").value=""; libShow+=lines.length; renderLibrary(); toast("加入 "+lines.length+" 张新字卡");
+  S.custom.push(...lines); saveState(); buildAll(); $("newCardInput").value=""; libFilter="all"; $("libSearch").value=""; document.querySelectorAll("#libChips .chip").forEach(el=>el.classList.toggle("on", el.dataset.f==="all")); libShow+=lines.length; renderLibrary(); toast("加入 "+lines.length+" 张新字卡");
 }
 function importCards(ev){
   const f=ev.target.files&&ev.target.files[0]; if(!f) return;
@@ -704,7 +704,7 @@ function importCards(ev){
     }
     texts=texts.map(s=>s.trim()).filter(Boolean);
     if(!texts.length){ toast("文件里没读到字卡文本"); return; }
-    S.custom.push(...texts); saveState(); buildAll(); renderLibrary(); toast("已导入 "+texts.length+" 张字卡");
+    S.custom.push(...texts); saveState(); buildAll(); libFilter="all"; $("libSearch").value=""; document.querySelectorAll("#libChips .chip").forEach(el=>el.classList.toggle("on", el.dataset.f==="all")); renderLibrary(); toast("已导入 "+texts.length+" 张字卡");
   };
   r.readAsText(f); ev.target.value="";
 }
@@ -835,7 +835,7 @@ document.addEventListener("touchend",e=>{
   if(document.querySelector(".overlay.show")||document.querySelector(".simple-modal.show")) return;
   const dx=e.changedTouches[0].clientX-touchX, dy=e.changedTouches[0].clientY-touchY;
   if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.6){
-    if(dx<0) go("profile"); else go("home");
+    if(dx<0) go("home"); else go("profile");
   }
 },{passive:true});
 </script>
