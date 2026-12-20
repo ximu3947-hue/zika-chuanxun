@@ -34023,6 +34023,123 @@ b.remove();
 }).observe(mask, { attributes: true, attributeFilter: ['hidden'] });
 }
 }
+function extractMochiBatchCards(root) {
+const out = [];
+let headingSeen = false;
+const push = (t, g) => {
+if (typeof t !== 'string') return;
+const txt = t.trim();
+if (!txt) return;
+const grp = String(g == null ? '' : g).trim() || '未分组';
+out.push({ g: grp, t: txt });
+};
+const walk = (o, depth) => {
+if (!o || depth > 7) return;
+if (Array.isArray(o)) {
+let curG = null;
+o.forEach(x => {
+if (typeof x === 'string') {
+const s = x.trim();
+const hm = s.match(/^#\s+(\S.*)$/);
+if (hm && s.length <= 60) { curG = hm[1].trim(); headingSeen = true; return; }
+if (curG) { push(s, curG); return; }
+push(s, '未分组');
+return;
+}
+walk(x, depth + 1);
+});
+return;
+}
+if (typeof o === 'string') { push(o, '未分组'); return; }
+if (typeof o !== 'object') return;
+if (o.name && Array.isArray(o.cards)) {
+o.cards.forEach(c => {
+if (typeof c === 'string') { push(c, o.name); return; }
+const t = c && typeof c === 'object' ? (c.t || c.text || c.content) : '';
+if (typeof t === 'string' && t.trim()) push(t, c.g || c.group || o.name);
+else walk(c, depth + 1);
+});
+return;
+}
+if (o.name && Array.isArray(o.items)) {
+o.items.forEach(c => {
+if (typeof c === 'string') { push(c, o.name); return; }
+const t = c && typeof c === 'object' ? (c.t || c.text || c.content) : '';
+if (typeof t === 'string' && t.trim()) push(t, c.g || c.group || o.name);
+else walk(c, depth + 1);
+});
+return;
+}
+// Mochi 导出的主字卡结构：{ "text": [[分组名, [字卡...]], ...] }
+if (Array.isArray(o.text) && o.text.some(x => Array.isArray(x) && typeof x[0] === 'string' && Array.isArray(x[1]))) {
+o.text.forEach(pair => {
+if (Array.isArray(pair) && typeof pair[0] === 'string' && Array.isArray(pair[1])) {
+pair[1].forEach(t => push(t, pair[0]));
+}
+});
+return;
+}
+const t = o.t || o.text || o.content || (typeof o.card === 'string' ? o.card : '');
+if (typeof t === 'string' && t.trim()) {
+push(t, o.g || o.group || o.category || o.groupName || o.name);
+return;
+}
+if (o.roles && typeof o.roles === 'object') {
+Object.keys(o.roles).forEach(k => {
+const r = o.roles[k];
+if (!r) return;
+walk(r.wordcardGroups, depth + 1);
+walk(r.wordcards, depth + 1);
+walk(r.customReplyGroups, depth + 1);
+walk(r.customReplies, depth + 1);
+});
+}
+['cards','wordcards','customReplies','customReplyGroups','wordcardGroups','items','groups','data','list','replies'].forEach(k => {
+if (o[k]) walk(o[k], depth + 1);
+});
+};
+walk(root, 0);
+const seen = new Set();
+const list = [];
+out.forEach(c => {
+const k = c.g + '|' + c.t;
+if (seen.has(k)) return;
+seen.add(k);
+list.push(c);
+});
+return { list: list, headingSeen: headingSeen };
+}
+function parseMochiBatchInput(raw) {
+let txt = String(raw || '');
+if (txt.charCodeAt(0) === 0xFEFF) txt = txt.slice(1);
+txt = txt.trim();
+if (!txt) return { cards: [], headingSeen: false, isJson: false };
+let isJson = false;
+let parsed = null;
+if (/^[\[{]/.test(txt)) {
+try { parsed = JSON.parse(txt); isJson = true; } catch (e) { isJson = false; }
+}
+if (isJson) {
+const res = extractMochiBatchCards(parsed);
+return { cards: res.list, headingSeen: res.headingSeen, isJson: true };
+}
+const cards = [];
+let curG = '';
+let headingSeen = false;
+txt.split(/\r\n|\r|\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
+const hm = line.match(/^#\s+(\S.*)$/);
+if (hm && line.length <= 60) { curG = hm[1].trim(); headingSeen = true; return; }
+const m = line.match(/^[【\[](.*?)[】\]](.*)$/);
+if (m && m[1].trim()) {
+curG = m[1].trim();
+const rest = (m[2] || '').trim();
+if (rest) cards.push({ g: curG, t: rest });
+return;
+}
+cards.push({ g: curG, t: line });
+});
+return { cards: cards, headingSeen: headingSeen, isJson: false };
+}
 const impBtn = document.getElementById('cc-import');
 if (impBtn) {
 impBtn.addEventListener('click', () => {
@@ -34107,15 +34224,22 @@ return;
 }
 if (window.openModal) {
 showImportTopOk();
-window.openModal('批量导入字卡（一行一个）', '', (raw, targetGroup) => {
-const lines = String(raw || '').split(/\r\n|\r|\n/).map(l => l.trim()).filter(Boolean);
-if (!lines.length) { toast('没有可导入的内容'); return; }
+const isTextCat = cur === 'text';
+window.openModal(isTextCat ? '批量导入字卡（支持文件自动分组）' : '批量导入字卡（一行一个）', '', (raw, targetGroup) => {
+const parsed = parseMochiBatchInput(raw);
+const items = parsed.cards;
+if (!items.length) { toast('没有可导入的内容'); return; }
 if (!groups[cur]) groups[cur] = [];
-let curGrp = null;
 let imported = 0;
 let dup = 0;
 let newGroups = 0;
+const usedGroups = new Set();
 const seenMap = new Map();
+const getGroup = (gname) => {
+let g = groups[cur].find(g => g[0] === gname);
+if (!g) { g = [gname, []]; groups[cur].push(g); newGroups++; }
+return g;
+};
 const pushCard = (g, card) => {
 let seen = seenMap.get(g);
 if (!seen) { seen = new Set(g[1]); seenMap.set(g, seen); }
@@ -34124,37 +34248,38 @@ seen.add(card);
 g[1].push(card);
 return true;
 };
-if (targetGroup) {
-let g = groups[cur].find(g => g[0] === targetGroup);
-if (!g) { g = [targetGroup, []]; groups[cur].push(g); }
-curGrp = g;
+// 以前把「# 标题」当成普通字卡导入的，按标题分组导入时顺手清掉
+if (parsed.headingSeen) {
+(groups[cur] || []).forEach(g => {
+if (!Array.isArray(g[1])) return;
+for (let i = g[1].length - 1; i >= 0; i--) {
+const v = g[1][i];
+if (typeof v === 'string') {
+const sv = v.trim();
+if (sv.length <= 60 && /^#\s+\S/.test(sv)) g[1].splice(i, 1);
 }
-lines.forEach(line => {
-const m = line.match(/^[【\[](.*?)[】\]](.*)$/);
-if (m && m[1].trim()) {
-const gname = m[1].trim();
-let g = groups[cur].find(g => g[0] === gname);
-if (!g) { g = [gname, []]; groups[cur].push(g); newGroups++; }
-curGrp = g;
-const rest = (m[2] || '').trim();
-if (rest && pushCard(g, rest)) imported++;
-return;
 }
-if (curGrp) {
-if (pushCard(curGrp, line)) imported++;
-} else {
-let g = groups[cur].find(g => g[0] === '未分组');
-if (!g) { g = ['未分组', []]; groups[cur].push(g); newGroups++; }
-if (pushCard(g, line)) imported++;
+});
 }
+let fixedTarget = null;
+if (targetGroup) fixedTarget = getGroup(targetGroup);
+items.forEach(it => {
+const g = fixedTarget || getGroup(it.g || '未分组');
+if (pushCard(g, it.t)) { imported++; usedGroups.add(g[0]); }
 });
 scheduleSave();
 renderGroupsBar();
 render();
-toast('已导入 ' + imported + ' 条字卡' + (dup ? '，自动去重 ' + dup + ' 条' : '') + (newGroups ? '，新建 ' + newGroups + ' 个分组' : ''));
+toast('已导入 ' + imported + ' 条字卡' +
+(parsed.headingSeen ? '，自动分为 ' + usedGroups.size + ' 个分组' : '') +
+(dup ? '，自动去重 ' + dup + ' 条' : '') +
+(newGroups ? '，新建 ' + newGroups + ' 个分组' : ''));
 }, {
 textarea: true,
-textareaPlaceholder: '【日常】\n你今天真好看\n我想你了',
+textareaPlaceholder: isTextCat
+? '# 日常\n你今天真好看\n\n【暗号】\n想你了\n\n可直接点下方「从文件导入」选择 JSON / TXT 文件，文件里以「# 标题」开头的行会自动分组'
+: '【日常】\n你今天真好看\n我想你了',
+staticText: isTextCat ? '可以直接粘贴，也可以点下方「从文件导入」选择 JSON / TXT 文件；文件里以「# 分组名」开头的行会自动成为分组。' : '',
 txtImport: true,
 groups: (groups[cur] || []).map(g => g[0])
 });
