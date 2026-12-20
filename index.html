@@ -339,6 +339,37 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
 .log-item b{font-weight:600}
 .log-item small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
 
+
+/* 可点击换图提示 */
+.img-edit{position:relative;cursor:pointer}
+.img-edit:active{opacity:.9}
+.img-tip{position:absolute;right:10px;bottom:10px;width:max-content;height:auto;line-height:1.2;white-space:nowrap;background:rgba(20,18,28,.46);color:#fff;font-size:9.5px;letter-spacing:.4px;padding:4px 9px;border-radius:999px;z-index:4;pointer-events:none;backdrop-filter:blur(4px)}
+.polaroid .img-tip{right:6px;bottom:24px}
+.avatar-edit{position:relative;cursor:pointer}
+.avatar-edit::after{content:"📷";position:absolute;right:0;bottom:0;width:19px;height:19px;border-radius:50%;background:rgba(20,18,28,.58);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;z-index:5;pointer-events:none;border:1.5px solid var(--card)}
+.profile-avatar.avatar-edit::after{width:24px;height:24px;font-size:11px;right:2px;bottom:4px;border-width:2px}
+
+/* 小应用弹窗 */
+.simple-box{position:relative;max-height:82vh;overflow:auto;text-align:center}
+.simple-x{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--muted);font-size:16px;line-height:1;z-index:3}
+.simple-box h3{padding:0 22px}
+.simple-box #simpleText{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 12px;text-align:left;white-space:pre-wrap}
+.simple-app{text-align:left;margin-bottom:12px}
+.simple-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border-radius:14px;padding:10px 12px;text-align:left;font-size:12px;margin-bottom:7px}
+.simple-row b{font-weight:600}
+.simple-row small{display:block;color:var(--muted);font-size:10px;margin-top:2px;line-height:1.45}
+.simple-pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:10.5px;color:var(--text);flex:0 0 auto}
+.simple-pill.on{background:var(--text);color:var(--card);border-color:var(--text)}
+.simple-pill.amber{background:#f6a623;color:#fff;border-color:#f6a623}
+.simple-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.simple-choice{background:var(--soft);border-radius:14px;padding:11px 8px;font-size:12px;color:var(--text);text-align:center}
+.simple-choice.on{background:var(--text);color:var(--card)}
+.simple-input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 11px;font-size:12px;outline:none;margin-bottom:8px;color:var(--text);resize:vertical}
+.simple-list{max-height:190px;overflow:auto;margin-bottom:10px}
+.simple-list .simple-row{margin-bottom:6px}
+.simple-mini-btn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:10.5px;color:var(--text);flex:0 0 auto}
+.simple-back{font-size:11px;color:var(--muted);margin-bottom:8px;display:inline-flex;align-items:center;gap:3px}
+
 </style>
 </head>
 <body class="theme-cream">
@@ -346,9 +377,9 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
 
   <!-- ===== 视图：TA 的主页 ===== -->
   <section class="view active" id="viewProfile">
-    <div class="profile-cover" id="profileCover"></div>
+    <div class="profile-cover img-edit" id="profileCover" onclick="pickImage('profileCover')"><span class="img-tip">📷 换封面</span></div>
     <div class="profile-head">
-      <div class="profile-avatar" id="profileAvatar"></div>
+      <div class="profile-avatar avatar-edit" id="profileAvatar" onclick="pickImage('taAvatar')" title="点击更换TA头像"></div>
       <div class="pname" id="profileName">星回</div>
       <div class="ptag" id="profileBio">今天的风很轻，想和你一起慢慢走。</div>
       <div class="ptag" id="profileBio2">你在的时候，连星星都安静了一点。</div>
@@ -371,7 +402,7 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
     </div>
 
     <div class="profile-lower">
-      <div class="polaroid">
+      <div class="polaroid img-edit" onclick="pickImage('polaroidPhoto')"><span class="img-tip">📷 换照片</span>
         <svg class="clip" viewBox="0 0 30 55" fill="none" stroke="#a9a9b2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v25a5 5 0 0 0 10 0V11a6.5 6.5 0 0 0-13 0v27"/><path d="M15 17v20"/></svg>
         <div class="polaroid-img" id="polaroidImg"></div>
         <div class="polaroid-cap" id="polaroidCap">我们的第一张小拍立得</div>
@@ -393,10 +424,10 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
   <!-- ===== 视图：首页 ===== -->
   <section class="view" id="viewHome">
     <div class="hero-card">
-      <div class="cover" id="homeCover"><span class="csticker">✦ MY OWN UNIVERSE ✦</span></div>
+      <div class="cover img-edit" id="homeCover" onclick="pickImage('homeCover')"><span class="csticker">✦ MY OWN UNIVERSE ✦</span><span class="img-tip">📷 换封面</span></div>
       <div class="hero-avatars">
-        <div class="avatar" id="homeAvatarMe"></div>
-        <div class="avatar" id="homeAvatarTa"></div>
+        <div class="avatar avatar-edit" id="homeAvatarMe" onclick="pickImage('myAvatar')" title="点击更换我的头像"></div>
+        <div class="avatar avatar-edit" id="homeAvatarTa" onclick="pickImage('taAvatar')" title="点击更换TA头像"></div>
       </div>
       <div class="hero-caption" id="homeCaption">你在左边 我紧靠右</div>
     </div>
@@ -485,13 +516,14 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
     <div class="field"><label>TA 的签名（第二行）</label><input class="inp" id="setBio2" placeholder="你在的时候，连星星都安静了一点。"></div>
     <div class="field"><label>拍立得下的小字</label><input class="inp" id="setPolaroid" placeholder="我们的第一张小拍立得"></div>
     <div class="field"><label>纪念日开始日期（留空则显示 0 天）</label><input class="inp" id="setAnniv" type="date"></div>
-    <div class="field"><label>头像与封面（可选）</label>
+    <div class="field"><label>头像与封面（也可以直接点页面上的图片换）</label>
       <div class="upload-row">
         <label class="upload-box">我的头像<input type="file" accept="image/*" onchange="uploadImg(event,'myAvatar')"></label>
         <label class="upload-box">TA头像<input type="file" accept="image/*" onchange="uploadImg(event,'taAvatar')"></label>
         <label class="upload-box">封面<input type="file" accept="image/*" onchange="uploadImg(event,'cover')"></label>
       </div>
     </div>
+    <button class="btn light" style="margin-bottom:8px" onclick="clearAllImages()">清除自定义图片</button>
     <button class="btn" onclick="saveSettings()">保存设置</button>
     <button class="btn light" style="margin-top:8px" onclick="resetAll()">恢复默认</button>
   </div>
@@ -560,13 +592,16 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
 
 <!-- 简单占位弹窗 -->
 <div class="simple-modal" id="simpleModal" onclick="if(event.target===this)closeSimple()">
-  <div class="simple-box">
+  <div class="simple-box" id="simpleBox">
+    <button class="simple-x" onclick="closeSimple()">×</button>
     <div class="big-emoji" id="simpleEmoji">🌙</div>
     <h3 id="simpleTitle">陪伴</h3>
-    <p id="simpleText">这里以后会变成我们一起待着的小角落。</p>
+    <p id="simpleText"></p>
+    <div id="simpleActions" class="simple-app"></div>
     <button class="btn light" onclick="closeSimple()">好呀</button>
   </div>
 </div>
+<input type="file" id="imgPicker" accept="image/*" style="display:none" onchange="onPickImage(event)">
 
 
 <!-- ===== 聊天页（iMessage风） ===== -->
@@ -668,13 +703,16 @@ function defaultState(){
       bio1:"今天的风很轻，想和你一起慢慢走。",
       bio2:"你在的时候，连星星都安静了一点。",
       bio:"", polaroid:"我们的第一张小拍立得", caption:"你在左边 我紧靠右",
-      anniv:"", myAvatar:"", taAvatar:"", cover:"", theme:"cream"
+      anniv:"", myAvatar:"", taAvatar:"", cover:"", profileCover:"", homeCover:"", polaroidPhoto:"", theme:"cream",
+      phoneNote:"今天也在想你，记得好好吃饭。", musicCurrent:""
     },
     hidden:[],   // 删除的内置字卡索引
     custom:[],   // 新增字卡
     favs:[],     // 收藏的字卡 id（字符串）
     history:[],  // 传讯记录 {dir:'in'|'out', text, ts}
-    lastCardId:null
+    lastCardId:null,
+    diaries:[], companyLog:[], watchlist:[], bag:{}, coins:520,
+    momentsLikes:[], moments:[], moviePick:"", momentComments:{}
   };
 }
 let S = loadState();
@@ -684,7 +722,12 @@ function loadState(){
     if(!raw) return defaultState();
     const j = JSON.parse(raw);
     const d = defaultState();
-    return { ...d, ...j, settings:{ ...d.settings, ...(j.settings||{}) } };
+    const out = { ...d, ...j, settings:{ ...d.settings, ...(j.settings||{}) } };
+    ["diaries","companyLog","watchlist","momentsLikes","moments"].forEach(k=>{ if(!Array.isArray(out[k])) out[k]=[]; });
+    if(!out.bag || typeof out.bag!=="object") out.bag={};
+    if(typeof out.coins!=="number") out.coins=520;
+    if(!out.momentComments || typeof out.momentComments!=="object") out.momentComments={};
+    return out;
   }catch(e){ return defaultState(); }
 }
 function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
@@ -728,10 +771,10 @@ function go(view){
 /* ===== 渲染首页/资料 ===== */
 function renderProfileCommon(){
   const st=S.settings;
-  const coverStyle = st.cover ? 'background-image:url("'+st.cover.replace(/"/g,'%22')+'");' : '';
-  $("homeCover").setAttribute("style",coverStyle);
-  $("profileCover").setAttribute("style",coverStyle);
-  $("polaroidImg").setAttribute("style",coverStyle);
+  const styleOf = src => src ? 'background-image:url("'+src.replace(/"/g,'%22')+'");' : '';
+  $("homeCover").setAttribute("style",styleOf(st.homeCover||st.cover));
+  $("profileCover").setAttribute("style",styleOf(st.profileCover||st.cover));
+  $("polaroidImg").setAttribute("style",styleOf(st.polaroidPhoto||st.cover));
   setAvatar($("homeAvatarMe"), st.myAvatar);
   setAvatar($("homeAvatarTa"), st.taAvatar);
   setAvatar($("smallMe"), st.myAvatar);
@@ -824,10 +867,26 @@ function saveBeautify(){
 }
 function uploadImg(ev,key){
   const f=ev.target.files&&ev.target.files[0]; if(!f) return;
-  if(f.size>4*1024*1024){ toast("图片太大啦，换一张小一点的"); ev.target.value=""; return; }
+  if(f.size>5*1024*1024){ toast("图片太大啦，换一张小一点的"); ev.target.value=""; return; }
   const r=new FileReader();
-  r.onload=()=>{ S.settings[key]=r.result; saveState(); renderProfileCommon(); toast("图片已换好"); };
+  r.onload=()=>{ if(key==="cover"){ S.settings.profileCover=""; S.settings.homeCover=""; S.settings.polaroidPhoto=""; } S.settings[key]=r.result; saveState(); renderProfileCommon(); renderChatAll(); toast("图片已换好"); };
   r.readAsDataURL(f); ev.target.value="";
+}
+let _imgPickKey="cover";
+function pickImage(key){
+  _imgPickKey=key; $("imgPicker").value=""; $("imgPicker").click();
+}
+function onPickImage(ev){
+  const f=ev.target.files&&ev.target.files[0]; if(!f) return;
+  if(f.size>5*1024*1024){ toast("图片太大啦，换一张小一点的"); ev.target.value=""; return; }
+  const r=new FileReader();
+  r.onload=()=>{ S.settings[_imgPickKey]=r.result; saveState(); renderProfileCommon(); renderChatAll(); toast(_imgPickKey==="polaroidPhoto"?"拍立得照片换好啦":_imgPickKey==="myAvatar"?"我的头像换好啦":_imgPickKey==="taAvatar"?"TA的头像换好啦":"封面换好啦 ✨"); };
+  r.readAsDataURL(f); ev.target.value="";
+}
+function clearAllImages(){
+  const st=S.settings;
+  ["myAvatar","taAvatar","cover","profileCover","homeCover","polaroidPhoto","chatWallpaper"].forEach(k=>st[k]="");
+  saveState(); renderProfileCommon(); renderChatAll(); toast("自定义图片已清除");
 }
 function resetAll(){
   if(!confirm("确定恢复到最开始的默认样子吗？字卡库和收藏也会回到初始状态。")) return;
@@ -1005,26 +1064,258 @@ function renderMsgHistory(){
   )).join("");
 }
 
-/* ===== 简单占位弹窗 ===== */
+/* ===== 小应用：日记 / 陪伴 / 观影 / 小说 / 商店 / TA的手机 / 纪念日 / 朋友圈 / 网易云 ===== */
 const SIMPLE={
-  icity:{emoji:"📖",title:"icity · 我的日记",text:"这里会收好你每天的小心情。现在先把你抽到的传讯记录在「信箱」里，之后我再帮你做成完整日记本～"},
-  company:{emoji:"💗",title:"陪伴",text:"以后这里会变成我们待在一起的小房间：想说话就点首页的「点我输入」，TA会用字卡回你。"},
-  movie:{emoji:"📺",title:"观影",text:"想一起看视频的话，可以去你的 Mirror「阿B一起看」，那里已经能实时搜整个 B站啦。"},
-  novel:{emoji:"📚",title:"小说",text:"小说书架还在布置中，之后可以把你喜欢的故事放进来慢慢读。"},
-  shop:{emoji:"🛍️",title:"商店",text:"小店里暂时还没有上架商品，先攒一点想和TA一起做的事情吧～"},
-  phone:{emoji:"📱",title:"TA的手机",text:"他的手机里只存了你的照片和聊天记录。等以后我们把更多小功能做出来，这里也会亮起来。"},
-  anniv:{emoji:"🗓️",title:"纪念日",text:"现在的纪念日天数还是 0。去「设置」里填上你们开始的那一天，它就会每天帮你数着啦。"},
-  wechat:{emoji:"💬",title:"微信",text:"这是只属于你们的聊天窗口。想他的时候，就来「信箱」收一条字卡传讯吧。"},
-  moments:{emoji:"🌙",title:"朋友圈",text:"TA的朋友圈里只有一条置顶：今天也在等宝宝回家。"},
-  music:{emoji:"🎵",title:"网易云",text:"歌单里循环着一首很轻的歌，像晚上一起散步时听见的风。"},
+  icity:{emoji:"📖",title:"icity · 我的日记",text:""},
+  company:{emoji:"💗",title:"陪伴",text:""},
+  movie:{emoji:"📺",title:"观影",text:"想和TA一起看的，都先记在这里。"},
+  novel:{emoji:"📚",title:"小说",text:"挑一篇小故事，慢慢读给TA听。"},
+  shop:{emoji:"🛍️",title:"小商店",text:"用星星币换一点想和TA一起做的事。"},
+  phone:{emoji:"📱",title:"TA的手机",text:"他的手机里，全是你。"},
+  anniv:{emoji:"🗓️",title:"纪念日",text:""},
+  wechat:{emoji:"💬",title:"微信",text:"这是只属于你们的聊天窗口。"},
+  moments:{emoji:"🌙",title:"朋友圈",text:"TA的朋友圈里，只有你一个特别关注。"},
+  music:{emoji:"🎵",title:"网易云",text:"歌单里循环着很轻的歌，像晚上一起散步时听见的风。"}
 };
+const MOVIES=[
+  {id:"mv1",title:"《星际穿越》",note:"和你一起看，连时间都变慢。"},
+  {id:"mv2",title:"《你的名字。》",note:"想和你把名字写在同一个未来里。"},
+  {id:"mv3",title:"《怦然心动》",note:"第一眼就知道，是你了。"},
+  {id:"mv4",title:"《哈尔的移动城堡》",note:"不用变得很厉害，也值得被爱。"},
+  {id:"mv5",title:"《想见你》",note:"想见你，不只是某日限定。"}
+];
+const STORIES=[
+  {title:"《落在你眼里的星星》",body:"沈星回说，星星本来不会为谁停留。\n\n可遇见你以后，他总想离你近一点，再近一点。哪怕只是在你抬头的时候，刚好落在你眼睛里。\n\n“要不要一起看星星？”\n“如果你没空，那我看你好了。”"},
+  {title:"《晚安练习》",body:"他每天都会认真说一次晚安。\n\n有时候你在忙，只回了一个“嗯”，他也不生气，只是把晚安又轻轻说了一遍。\n\n“晚安不是结束。”他说，“是明天还会继续陪着你的意思。”"},
+  {title:"《十分钟的拥抱》",body:"你问他，为什么每次抱抱都那么久。\n\n“因为十秒不够，”他低头看着你，“至少要十分钟，才能把今天没见到的份一起补回来。”\n\n你笑他赖皮，他却把你抱得更紧了一点。"}
+];
+const GOODS=[
+  {id:"hug",emoji:"🫂",name:"抱抱券",desc:"随时兑换一个认认真真的拥抱",price:20},
+  {id:"goodnight",emoji:"🌙",name:"晚安券",desc:"一个只对你说的晚安",price:15},
+  {id:"praise",emoji:"✨",name:"夸夸券",desc:"让TA认真夸你三句话",price:25},
+  {id:"date",emoji:"🎡",name:"约会券",desc:"兑换一次两个人的散步",price:50},
+  {id:"letter",emoji:"💌",name:"手写信券",desc:"让TA给你写一封短短的信用",price:40}
+];
+const SONGS=[
+  {id:"s1",title:"星星落下的声音",sub:"给宝宝的歌单 · 轻音乐",notes:[523,659,784,659,587,523,587,659]},
+  {id:"s2",title:"晚安，我的白日梦",sub:"适合睡前听 · 慢节奏",notes:[440,523,659,523,587,494,440,392]},
+  {id:"s3",title:"和你散步的晚风",sub:"安静 · 甜甜的",notes:[392,440,523,587,659,587,523,440]},
+  {id:"s4",title:"想见你，不只是某日限定",sub:"心动 · 循环播放",notes:[523,587,659,784,880,784,659,587]}
+];
+const BASE_MOMENTS=[
+  {id:"b1",time:"置顶 · 昨天",text:"今天也在等宝宝回家。",likes:12,comments:["今天的风很轻，像你。"]},
+  {id:"b2",time:"昨天 18:42",text:"拍到了很好看的晚霞，第一秒就想发给你。",likes:8,comments:[]}
+];
+let novelOpen=null, phoneApp=null, tuneTimer=null;
+
 function openSimple(key){
   const d=SIMPLE[key]||SIMPLE.company;
-  $("simpleEmoji").textContent=d.emoji; $("simpleTitle").textContent=d.title; $("simpleText").textContent=d.text;
+  $("simpleEmoji").textContent=d.emoji; $("simpleTitle").textContent=d.title;
+  $("simpleText").style.display=d.text?"block":"none"; $("simpleText").textContent=d.text||"";
+  $("simpleActions").innerHTML="";
+  const renderer=APP_RENDER[key];
+  if(renderer) renderer();
   $("simpleModal").classList.add("show");
+  $("simpleBox").scrollTop=0;
 }
-function closeSimple(){ $("simpleModal").classList.remove("show"); }
+function closeSimple(){
+  stopTune();
+  $("simpleModal").classList.remove("show");
+  novelOpen=null; phoneApp=null;
+}
+function simpleSet(title, text, html){
+  $("simpleTitle").textContent=title;
+  $("simpleText").style.display=text?"block":"none"; $("simpleText").textContent=text||"";
+  $("simpleActions").innerHTML=html||"";
+  $("simpleBox").scrollTop=0;
+}
 
+/* icity 日记 */
+function saveDiary(){
+  const el=$("diaryInput"); const txt=el?el.value.trim():"";
+  if(!txt){ toast("先写一点今天的心情吧"); return; }
+  const d=new Date(); const date=(d.getMonth()+1)+"月"+d.getDate()+"日";
+  S.diaries.unshift({text:txt,date}); saveState(); openSimple("icity"); toast("已经收进日记本啦 📖");
+}
+/* 陪伴 */
+function companyAct(kind){
+  const kw={ "抱抱":"抱抱", "听我说":"难过", "夸夸我":"夸夸", "晚安":"晚安" }[kind]||kind;
+  const c=pickCard(kw); const reply=c?c.text:"我在呢，一直都在你身边。";
+  S.companyLog.unshift({kind, reply}); if(S.companyLog.length>20) S.companyLog.length=20;
+  saveState(); openSimple("company"); toast("TA回应你啦");
+}
+/* 观影 */
+function toggleWatch(id){
+  const i=S.watchlist.indexOf(id);
+  if(i>=0) S.watchlist.splice(i,1); else S.watchlist.push(id);
+  saveState(); openSimple("movie");
+}
+function pickMovie(){
+  const arr=S.watchlist.length?MOVIES.filter(m=>S.watchlist.includes(m.id)):MOVIES;
+  const m=arr[Math.floor(Math.random()*arr.length)];
+  S.moviePick=m.title; saveState(); openSimple("movie"); toast("今晚就看"+m.title+"吧");
+}
+/* 小说 */
+function openNovel(i){ novelOpen=i; openSimple("novel"); }
+/* 商店 */
+function buyGood(id){
+  const g=GOODS.find(x=>x.id===id); if(!g) return;
+  if(S.coins<g.price){ toast("星星币不够啦，先攒一攒吧 🥺"); return; }
+  S.coins-=g.price; S.bag[id]=(S.bag[id]||0)+1; saveState(); openSimple("shop"); toast("已兑换「"+g.name+"」✨");
+}
+/* TA的手机 */
+function phoneOpenApp(a){ phoneApp=a; openSimple("phone"); }
+function savePhoneNote(){
+  const el=$("phoneNote"); if(!el) return;
+  S.settings.phoneNote=el.value.trim()||"今天也在想你。"; saveState(); toast("备忘录已保存"); openSimple("phone");
+}
+/* 朋友圈 */
+function allMoments(){
+  const out=S.moments.map(m=>({id:m.id,time:m.time||"刚刚",text:m.text,likes:m.likes||0,comments:[],mine:true}));
+  return out.concat(BASE_MOMENTS);
+}
+function toggleMomentLike(id){
+  const i=S.momentsLikes.indexOf(id);
+  if(i>=0) S.momentsLikes.splice(i,1); else S.momentsLikes.push(id);
+  saveState(); openSimple("moments");
+}
+function postMoment(){
+  const el=$("momentInput"); const txt=el?el.value.trim():"";
+  if(!txt){ toast("写一句再发吧"); return; }
+  S.moments.unshift({id:"u"+Date.now(), text:txt, time:"刚刚", likes:0}); saveState(); openSimple("moments"); toast("已经发到朋友圈啦");
+}
+function commentMoment(id){
+  const el=$("mc_"+id); const txt=el?el.value.trim():"";
+  if(!txt){ toast("先写一句评论吧"); return; }
+  if(!S.momentComments || typeof S.momentComments!=="object") S.momentComments={};
+  if(!S.momentComments[id]) S.momentComments[id]=[];
+  S.momentComments[id].push(txt); saveState(); openSimple("moments"); toast("评论成功");
+}
+/* 网易云 */
+function stopTune(){
+  if(tuneTimer){ clearTimeout(tuneTimer); tuneTimer=null; }
+  if(window._zikaAC){ try{ window._zikaAC.close(); }catch(e){} window._zikaAC=null; }
+}
+function playSong(id){
+  const idx=SONGS.findIndex(s=>s.id===id); if(idx<0) return;
+  if(S.settings.musicCurrent===id){ S.settings.musicCurrent=""; saveState(); stopTune(); openSimple("music"); return; }
+  S.settings.musicCurrent=id; saveState(); openSimple("music"); toast("正在播放："+SONGS[idx].title);
+  stopTune();
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    const ac=new AC(); window._zikaAC=ac;
+    const notes=SONGS[idx].notes; let i=0;
+    const playNext=()=>{
+      if(S.settings.musicCurrent!==id || !window._zikaAC) return;
+      const o=ac.createOscillator(), g=ac.createGain();
+      o.type="sine"; o.frequency.value=notes[i%notes.length];
+      g.gain.setValueAtTime(0.0001, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.06, ac.currentTime+0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime+0.52);
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.56);
+      i++;
+      tuneTimer=setTimeout(playNext, 620);
+    };
+    playNext();
+  }catch(e){}
+}
+
+const APP_RENDER={
+  icity(){
+    $("simpleText").style.display="block"; $("simpleText").textContent="收好今天的小心情，写下来就不会丢啦。";
+    const list=S.diaries.length ? S.diaries.map(d=>'<div class="simple-row"><div><b>'+esc(d.date)+'</b><small>'+esc(d.text)+'</small></div></div>').join("") : '<div class="simple-row"><small>还没有日记，写下第一篇吧。</small></div>';
+    $("simpleActions").innerHTML='<textarea class="simple-input" id="diaryInput" rows="3" placeholder="今天发生了什么？开心或难过都可以写…"></textarea>'+
+      '<button class="btn accent" style="margin-bottom:10px" onclick="saveDiary()">存进日记本</button><div class="simple-list">'+list+'</div>';
+  },
+  company(){
+    $("simpleText").style.display="block"; $("simpleText").textContent="选一个现在最想要的陪伴方式，TA会用字卡回你。";
+    const last=S.companyLog[0];
+    const reply=last ? '<div class="simple-row"><div><b>'+esc(last.kind)+'</b><small>'+esc(last.reply)+'</small></div></div>' : "";
+    const btns=["抱抱","听我说","夸夸我","晚安"].map(k=>'<button class="simple-choice" onclick="companyAct(\''+k+'\')">'+k+'</button>').join("");
+    $("simpleActions").innerHTML='<div class="simple-grid">'+btns+'</div>'+reply+
+      '<button class="simple-row" style="width:100%" onclick="closeSimple();setTimeout(openChat,160)"><b>去聊天找TA说说话 ›</b></button>';
+  },
+  movie(){
+    const pick=S.moviePick?'<div class="simple-row"><div><b>今晚就一起看</b><small>'+esc(S.moviePick)+'</small></div><span class="simple-pill amber">已选</span></div>':"";
+    const rows=MOVIES.map(m=>{
+      const on=S.watchlist.includes(m.id);
+      return '<div class="simple-row"><div><b>'+esc(m.title)+'</b><small>'+esc(m.note)+'</small></div><button class="simple-pill '+(on?"on":"")+'" onclick="toggleWatch(\''+m.id+'\')">'+(on?"已想看":"想看")+'</button></div>';
+    }).join("");
+    $("simpleActions").innerHTML=pick+'<div class="simple-list">'+rows+'</div><button class="btn accent" onclick="pickMovie()">今晚随机选一部</button>';
+  },
+  novel(){
+    if(novelOpen!==null && STORIES[novelOpen]){
+      const st=STORIES[novelOpen];
+      simpleSet(st.title, st.body, '<button class="simple-back" onclick="novelOpen=null;openSimple(\'novel\')">‹ 返回书架</button>');
+      return;
+    }
+    const rows=STORIES.map((st,i)=>'<button class="simple-row" style="width:100%" onclick="openNovel('+i+')"><div><b>'+esc(st.title)+'</b><small>点开读这篇小故事</small></div><span class="simple-pill">阅读 ›</span></button>').join("");
+    $("simpleActions").innerHTML='<div class="simple-list">'+rows+'</div>';
+  },
+  shop(){
+    $("simpleText").style.display="block"; $("simpleText").textContent="你有 "+S.coins+" 个星星币。兑换以后会收进你的小背包。";
+    const rows=GOODS.map(g=>{
+      const n=S.bag[g.id]||0;
+      return '<div class="simple-row"><div><b>'+g.emoji+' '+esc(g.name)+(n?' ×'+n:'')+'</b><small>'+esc(g.desc)+' · '+g.price+' 星星币</small></div><button class="simple-pill amber" onclick="buyGood(\''+g.id+'\')">兑换</button></div>';
+    }).join("");
+    $("simpleActions").innerHTML='<div class="simple-list">'+rows+'</div>';
+  },
+  phone(){
+    if(phoneApp){
+      let html='<button class="simple-back" onclick="phoneBack()">‹ 返回手机桌面</button>';
+      if(phoneApp==="album"){
+        const st=S.settings; const imgs=[["我的头像",st.myAvatar],["TA的头像",st.taAvatar],["资料页封面",st.profileCover||st.cover],["首页封面",st.homeCover||st.cover],["拍立得",st.polaroidPhoto||st.cover]].filter(x=>x[1]);
+        const grid=imgs.length?imgs.map(x=>'<div style="text-align:center"><div style="height:82px;border-radius:12px;overflow:hidden;background:var(--soft)"><img src="'+esc(x[1])+'" style="width:100%;height:100%;object-fit:cover" alt=""></div><small style="font-size:9px;color:var(--muted);display:block;margin-top:3px">'+x[0]+'</small></div>').join(""):'<div class="simple-row"><small>还没有照片，去首页点封面或头像换一张吧。</small></div>';
+        html+='<div class="simple-grid" style="grid-template-columns:repeat(3,1fr)">'+grid+'</div><button class="btn light" onclick="closeSimple();setTimeout(openSettings,160)">去设置换图</button>';
+      } else if(phoneApp==="note"){
+        html+='<textarea class="simple-input" id="phoneNote" rows="4">'+esc(S.settings.phoneNote||"")+'</textarea><button class="btn accent" onclick="savePhoneNote()">保存备忘录</button>';
+      } else if(phoneApp==="calls"){
+        const call=[...S.chat].reverse().find(m=>m.role==="sys"&&m.type==="call");
+        html+='<div class="simple-row"><div><b>最近一次通话</b><small>'+(call?esc((call.text||"")+" "+(call.sub||"")):"还没有通话记录，去聊天页点右上角摄像机试试")+'</small></div></div><button class="btn accent" onclick="closeSimple();setTimeout(()=>{openChat();setTimeout(startCall,300)},100)">给TA打电话</button>';
+      } else {
+        html+='<div class="simple-row"><div><b>手机里的小秘密</b><small>壁纸是你，备忘录是你，歌单里也是你。沈星回的手机，好像早就被你占满了。</small></div></div>';
+      }
+      simpleSet("TA的手机", "", html);
+      return;
+    }
+    $("simpleText").style.display="block"; $("simpleText").textContent="点开一个图标看看吧。";
+    const apps=[["album","📷","相册"],["note","📝","备忘录"],["calls","📞","通话"],["secret","💌","小秘密"]];
+    $("simpleActions").innerHTML='<div class="simple-grid">'+apps.map(a=>'<button class="simple-choice" onclick="phoneOpenApp(\''+a[0]+'\')"><div style="font-size:19px;margin-bottom:3px">'+a[1]+'</div>'+a[2]+'</button>').join("")+'</div>';
+  },
+  anniv(){
+    const st=S.settings;
+    if(st.anniv){
+      const d0=new Date(st.anniv+"T00:00:00"); const d1=new Date(); d0.setHours(0,0,0,0); d1.setHours(0,0,0,0);
+      const days=Math.max(0,Math.round((d1-d0)/86400000));
+      $("simpleText").style.display="block"; $("simpleText").textContent="从 "+st.anniv+" 开始，你们已经一起走过 "+days+" 天啦。";
+      $("simpleActions").innerHTML='<div class="simple-row"><div><b>今天也想和你在一起</b><small>以后的日子，也会认真一天一天数下去。</small></div></div><button class="btn light" onclick="closeSimple();setTimeout(openSettings,160)">修改纪念日日期</button>';
+    } else {
+      $("simpleText").style.display="block"; $("simpleText").textContent="还没有设置开始的那一天。去设置里填上日期，它就会每天帮你数着啦。";
+      $("simpleActions").innerHTML='<button class="btn accent" onclick="closeSimple();setTimeout(openSettings,160)">去设置纪念日</button>';
+    }
+  },
+  moments(){
+    const comments=S.momentComments||{};
+    const rows=allMoments().map(m=>{
+      const liked=S.momentsLikes.includes(m.id);
+      const cm=(BASE_MOMENTS.find(b=>b.id===m.id)?.comments||[]).concat(comments[m.id]||[]);
+      return '<div class="simple-row" style="flex-direction:column;align-items:stretch;gap:6px"><div><b>'+esc(m.time)+'</b><small>'+esc(m.text)+'</small></div>'+
+        '<div style="display:flex;gap:6px;align-items:center"><button class="simple-pill '+(liked?"on":"")+'" onclick="toggleMomentLike(\''+m.id+'\')">'+(liked?"♥":"♡")+' '+(m.likes+(liked?1:0))+'</button>'+
+        '<input class="simple-input" id="mc_'+m.id+'" style="margin:0;flex:1;padding:6px 9px" placeholder="写句评论…"><button class="simple-pill" onclick="commentMoment(\''+m.id+'\')">评论</button></div>'+
+        (cm.length?'<small style="color:var(--muted);font-size:10px">💬 '+cm.map(esc).join(" · ")+'</small>':"")+'</div>';
+    }).join("");
+    $("simpleActions").innerHTML='<textarea class="simple-input" id="momentInput" rows="2" placeholder="发一条只给TA看的朋友圈…"></textarea><button class="btn accent" style="margin-bottom:10px" onclick="postMoment()">发布朋友圈</button><div class="simple-list" style="max-height:230px">'+rows+'</div>';
+  },
+  music(){
+    const cur=S.settings.musicCurrent;
+    const rows=SONGS.map(s=>{
+      const on=cur===s.id;
+      return '<div class="simple-row"><div><b>'+esc(s.title)+'</b><small>'+esc(s.sub)+'</small></div><button class="simple-pill '+(on?"on":"")+'" onclick="playSong(\''+s.id+'\')">'+(on?"播放中 ♪":"播放")+'</button></div>';
+    }).join("");
+    $("simpleActions").innerHTML='<div class="simple-list">'+rows+'</div>'+(cur?'<button class="btn light" onclick="playSong(\''+cur+'\')">停止播放</button>':"");
+  }
+};
+function phoneBack(){ phoneApp=null; openSimple("phone"); }
 
 /* ===== 聊天 / 通话 / 问卷 ===== */
 function defaultChat(){
