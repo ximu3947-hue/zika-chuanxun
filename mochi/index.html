@@ -18947,8 +18947,30 @@ if (data['__theme__'] && allow('__theme__')) { try { localStorage.setItem('xy-ho
 const beautyImportRow = document.getElementById('row-beauty-import');
 if (beautyImportRow) {
 beautyImportRow.addEventListener('click', () => {
-if (!window.openModal) return;
-window.openModal('导入美化方案', '', (v) => {
+const inp = document.createElement('input');
+inp.type = 'file';
+inp.accept = '.json,application/json';
+inp.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;';
+document.body.appendChild(inp);
+inp.onchange = () => {
+const f = inp.files && inp.files[0];
+try { inp.remove(); } catch (e) {}
+if (!f) return;
+const rd = new FileReader();
+rd.onload = () => {
+let txt = String(rd.result || '');
+if (txt.charCodeAt(0) === 0xFEFF) txt = txt.slice(1);
+applyBeautyImportText(txt);
+};
+rd.onerror = () => toast('读取文件失败，请重选文件');
+rd.readAsText(f, 'utf-8');
+};
+inp.click();
+setTimeout(() => { try { if (inp.parentNode) inp.remove(); } catch (e) {} }, 120000);
+});
+}
+function applyBeautyImportText(v) {
+
 if (!v || !v.trim() || v === 'ok') {
 if (v === 'ok') toast('请点击「从文件导入」选择 .json 文件');
 return;
@@ -18973,8 +18995,7 @@ applyBeautyData(data);
 toast('已导入，刷新生效');
 setTimeout(() => location.reload(), 800);
 } catch (e) { toast('解析失败，请检查文件内容'); }
-}, { noInput: true, staticText: '导入前会自动把当前美化保存为「导入前备份」方案；只支持从文件导入 .json（点下方「从文件导入」选择文件后自动应用）', txtImport: true, txtImportAuto: true });
-});
+
 }
 const SCHEMES_KEY = 'beauty-schemes';
 const getSchemes = () => {
@@ -33838,10 +33859,14 @@ const ccImportData = document.getElementById('cc-import-data');
 if (ccImportData) {
 const CAT_NAMES = { text: '主字卡', kaomoji: '颜文字', emoji: 'emoji', sticker: '表情包', image: '图片', poke: '拍一拍', voice: '语音' };
 ccImportData.addEventListener('click', () => {
-if (window.openModal) {
+pickFiles('.json', false, (files) => {
+const f = files && files[0];
+if (!f) return;
+const openModeModal = (modeDefault) => {
+if (!window.openModal) { applyChosenImportFile(f, modeDefault || 'merge'); return; }
 const curName = CAT_NAMES[cur] || '当前分类';
 window.openModal('导入字卡数据', '', (mode) => {
-pickImportFile(mode);
+applyChosenImportFile(f, mode);
 }, {
 noInput: true,
 staticText: '选择导入方式：\n· 追加字卡：保留现有字卡，按分组并入，重复内容自动去除\n· 导入到「' + curName + '」：文件里全部字卡都并入当前分类\n· 替换字卡：清空当前字卡库，完全使用文件内容',
@@ -33852,8 +33877,26 @@ pills: [
 ],
 pill: 'merge'
 });
-}
+};
+openModeModal('merge');
 });
+});
+function applyChosenImportFile(f, mode) {
+const reader = new FileReader();
+reader.onload = () => {
+try {
+let txt = String(reader.result || '');
+if (txt.charCodeAt(0) === 0xFEFF) txt = txt.slice(1);
+const data = JSON.parse(txt);
+if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('格式错误');
+applyImportData(data, mode);
+} catch (e) {
+toast('导入失败：文件格式不正确（' + (f.name || '未命名文件') + '·' + (f.size ? Math.max(1, Math.round(f.size / 1024)) + 'KB' : '空文件') + '）');
+}
+};
+reader.onerror = () => toast('导入失败：文件读取失败，请重选文件再试');
+reader.readAsText(f, 'utf-8');
+}
 function pickImportFile(mode) {
 pickFiles('', false, (files) => {
 const f = files && files[0];
@@ -34329,7 +34372,7 @@ const impBtn = document.getElementById('cc-import');
 if (impBtn) {
 impBtn.addEventListener('click', () => {
 if (IMG_TYPES[cur]) {
-pickFiles(cur === 'voice' ? '' : 'image/*', true, (files) => {
+pickFiles(cur === 'voice' ? '' : 'image/*,application/octet-stream', true, (files) => {
 if (!files.length) return;
 if (!groups[cur]) groups[cur] = [];
 let g = null;
@@ -74978,6 +75021,7 @@ if (importRow) {
 importRow.addEventListener('click', () => {
 const input = document.createElement('input');
 input.type = 'file';
+input.accept = '.json,application/json';
 input.style.position = 'fixed';
 input.style.left = '-9999px';
 input.style.top = '0';
