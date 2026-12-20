@@ -219,6 +219,125 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
 .simple-box p{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 16px}
 .simple-box .big-emoji{font-size:34px;margin-bottom:8px}
 .no-scroll{overflow:hidden}
+
+/* ===== 聊天页 ===== */
+.chat-page{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;background:#f2f2f5;width:100%;max-width:430px;left:0;right:0;margin:0 auto;overflow:hidden}
+.chat-page.show{display:flex;animation:fadeIn .22s ease}
+.chat-page.has-wall{background-size:cover;background-position:center}
+.chat-head{position:absolute;top:0;left:0;right:0;height:106px;z-index:5;display:flex;align-items:flex-start;justify-content:space-between;padding:14px 14px 0;pointer-events:none}
+.chat-head:before{content:"";position:absolute;top:0;left:0;right:0;height:118px;background:var(--chat-head-bg,linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.4)));background-size:cover;background-position:center 35%;filter:blur(14px);transform:scale(1.18);transform-origin:top center;opacity:1;transition:opacity .25s;z-index:-1;mask-image:linear-gradient(#000 55%,transparent)}
+.chat-page.no-blur .chat-head:before{opacity:0}
+.chat-head > *{pointer-events:auto}
+.chat-round{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 2px 10px rgba(30,28,45,.1);display:flex;align-items:center;justify-content:center;color:#2a2a2e;flex:0 0 auto}
+.chat-round svg{width:20px;height:20px}
+.chat-center{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;z-index:2}
+.chat-av{width:48px;height:48px;border-radius:50%;background:var(--soft);overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(30,28,45,.12);border:2px solid rgba(255,255,255,.85)}
+.chat-av img{width:100%;height:100%;object-fit:cover}
+.chat-av svg{width:58%;height:58%;color:#a7a7b0}
+.chat-name-pill{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.94);border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:700;box-shadow:0 3px 10px rgba(30,28,45,.08);letter-spacing:.5px}
+.chat-name-pill svg{width:12px;height:12px;opacity:.5}
+.chat-body{flex:1;overflow-y:auto;padding:112px 14px 88px;position:relative;z-index:1}
+.chat-row{display:flex;align-items:flex-start;gap:7px;margin-bottom:12px}
+.chat-row.me{flex-direction:row-reverse}
+.chat-row .c-av{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:var(--soft);border:1px solid rgba(255,255,255,.7)}
+.chat-row .c-av img{width:100%;height:100%;object-fit:cover}
+.chat-row .c-av svg{width:62%;height:62%;color:#a7a7b0}
+.c-msg-wrap{display:flex;flex-direction:column;max-width:72%}
+.chat-row.me .c-msg-wrap{align-items:flex-end}
+.c-bubble{background:#fff;border-radius:18px;padding:10px 14px;font-size:14px;line-height:1.55;color:#222;box-shadow:0 2px 6px rgba(30,28,45,.05);word-break:break-word}
+.chat-row.me .c-bubble{background:#1c1c1e;color:#fff;border-bottom-right-radius:5px}
+.chat-row.ta .c-bubble{border-bottom-left-radius:5px}
+.c-time{font-size:9px;color:#a3a3ab;margin-top:4px;padding:0 3px}
+.c-sys{text-align:center;font-size:11px;color:#8b8b93;line-height:1.8;margin:10px 0 14px}
+.c-sys b{font-weight:500;color:#6f6f77}
+.c-bubble.sticker{background:transparent;box-shadow:none;font-size:30px;padding:4px 6px;line-height:1.2}
+.chat-row.me .c-bubble.sticker{background:transparent;color:inherit}
+.c-bubble.image{padding:4px;background:#fff}
+.c-bubble.image img{display:block;max-width:172px;max-height:230px;border-radius:14px;object-fit:cover}
+.chat-row.me .c-bubble.image{background:#1c1c1e}
+.c-bubble.transfer{background:#f6a623;color:#fff;padding:12px 15px;border-radius:16px;display:flex;align-items:center;gap:9px}
+.chat-row.me .c-bubble.transfer{background:#f6a623;color:#fff}
+.c-bubble.transfer .ti{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;font-size:15px}
+.c-bubble.transfer small{display:block;font-size:9px;opacity:.9;font-weight:400;margin-top:1px}
+.chat-input-wrap{position:absolute;left:0;right:0;bottom:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px;z-index:6}
+.chat-plus{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(30,28,45,.08);display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:300;color:#222;flex:0 0 auto}
+.chat-input-pill{flex:1;min-height:40px;background:#fff;border-radius:999px;padding:0 12px 0 16px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(30,28,45,.08)}
+.chat-input-pill input{flex:1;min-width:0;border:none;background:transparent;outline:none;font-size:13.5px;color:#222;padding:10px 0}
+.chat-input-pill input::placeholder{color:#a9a9b1}
+.chat-mic{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:#777;flex:0 0 auto}
+.chat-mic svg{width:19px;height:19px}
+.chat-send{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(30,28,45,.08);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:#222}
+.chat-send svg{width:20px;height:20px}
+.chat-page.hide-send .chat-send{display:none}
+.chat-plus-menu{position:absolute;left:12px;bottom:70px;width:150px;background:#fff;border-radius:20px;padding:6px;box-shadow:0 12px 34px rgba(25,22,42,.18);z-index:9;display:none;flex-direction:column}
+.chat-plus-menu.show{display:flex;animation:popIn .2s ease}
+.plus-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:13px;font-size:13px;color:#222;text-align:left}
+.plus-item:active{background:#f3f3f6}
+.plus-item svg{width:19px;height:19px;stroke-width:1.6}
+.sticker-panel{position:absolute;left:10px;right:10px;bottom:68px;background:rgba(255,255,255,.97);border-radius:20px;padding:12px;box-shadow:0 12px 34px rgba(25,22,42,.18);z-index:9;display:none;grid-template-columns:repeat(4,1fr);gap:8px}
+.sticker-panel.show{display:grid;animation:popIn .2s}
+.sticker-btn{background:#f6f6f9;border-radius:14px;padding:9px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#666}
+.sticker-btn span:first-child{font-size:24px;line-height:1.1}
+.call-pill{position:absolute;top:112px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:6px 14px;border-radius:999px;font-size:11px;z-index:7;display:none;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.call-pill.show{display:flex}
+.call-pill i{width:6px;height:6px;border-radius:50%;background:#4cd964;display:block}
+
+/* 聊天设置 sheet */
+.chat-set-group{background:var(--card);border-radius:18px;overflow:hidden;margin-bottom:10px;border:1px solid var(--line)}
+.chat-set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;font-size:13.5px;border-bottom:1px solid var(--line);min-height:52px}
+.chat-set-row:last-child{border-bottom:none}
+.chat-set-row .left{font-weight:600}
+.chat-set-row input.name-inline{background:var(--soft);border-radius:10px;padding:7px 12px;border:none;outline:none;font-size:12px;width:104px;text-align:center;font-weight:600}
+.chat-set-row .chev{color:#b8b8c0;font-size:18px}
+.chat-set-row .av-mini{width:38px;height:38px;border-radius:50%;background:var(--soft);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.chat-set-row .av-mini img{width:100%;height:100%;object-fit:cover}
+.chat-set-row .av-mini svg{width:58%;height:58%;color:#a7a7b0}
+.toggle-btn{width:46px;height:27px;border-radius:999px;background:#d8d8de;position:relative;transition:background .2s;flex:0 0 auto}
+.toggle-btn:after{content:"";position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:left .2s}
+.toggle-btn.on{background:#4cd964}
+.toggle-btn.on:after{left:21px}
+.chat-upload-label{display:flex;align-items:center;justify-content:flex-end;gap:8px;position:relative;overflow:hidden;cursor:pointer}
+.chat-upload-label input{position:absolute;inset:0;opacity:0}
+
+/* 通话页 */
+.call-page{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;background:linear-gradient(180deg,#2b2b31 0%,#1b1b20 45%,#141418 100%);color:#fff;width:100%;max-width:430px;left:0;right:0;margin:0 auto}
+.call-page.show{display:flex;animation:fadeIn .25s ease}
+.call-main{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:96px}
+.call-avatar{width:88px;height:88px;border-radius:50%;background:#f2f2f5;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.call-avatar img{width:100%;height:100%;object-fit:cover}
+.call-avatar svg{width:58%;height:58%;color:#a7a7b0}
+.call-name{font-size:20px;font-weight:700;margin-top:20px;letter-spacing:1px}
+.call-status{font-size:12px;color:#a5a5ad;margin-top:8px;letter-spacing:1px}
+.call-actions{display:flex;justify-content:center;gap:72px;padding:0 0 78px}
+.call-act{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:11px;color:#c5c5cc}
+.call-btn{width:58px;height:58px;border-radius:50%;background:#3a3a42;display:flex;align-items:center;justify-content:center;color:#fff}
+.call-btn.red{background:#ff3b52;box-shadow:0 8px 24px rgba(255,59,82,.35)}
+.call-btn svg{width:25px;height:25px}
+
+/* 问卷页 */
+.q-page{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;background:#f5f5f7;width:100%;max-width:430px;left:0;right:0;margin:0 auto}
+.q-page.show{display:flex;animation:fadeIn .22s ease}
+.q-head{height:56px;display:flex;align-items:center;justify-content:center;position:relative;background:#fff;border-bottom:1px solid #ececf0}
+.q-head .q-back{position:absolute;left:14px;top:13px;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.q-head .q-title{font-size:15px;font-weight:700}
+.q-tabs{display:flex;background:#fff;border-bottom:1px solid #ececf0}
+.q-tab{flex:1;padding:13px 0 11px;font-size:13.5px;color:#8e8e93;text-align:center;position:relative;font-weight:600}
+.q-tab.on{color:#1c1c1e}
+.q-tab.on:after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:2.5px;background:#1c1c1e;border-radius:2px}
+.q-body{flex:1;overflow-y:auto;padding:14px}
+.q-empty{text-align:center;color:#a3a3ab;font-size:12px;padding-top:100px;line-height:1.8}
+.q-item{background:#fff;border-radius:16px;padding:14px;margin-bottom:9px;box-shadow:0 3px 10px rgba(30,28,45,.04)}
+.q-item .qq{font-size:13px;line-height:1.6;font-weight:600;margin-bottom:6px}
+.q-item .qm{font-size:10px;color:#a3a3ab;display:flex;justify-content:space-between}
+.q-item .qa{margin-top:9px;padding-top:9px;border-top:1px dashed #ececf0;font-size:12px;line-height:1.6;color:#444}
+.q-fab{position:absolute;right:22px;bottom:38px;width:50px;height:50px;border-radius:50%;background:#1c1c1e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:300;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+
+/* 记录 list */
+.log-item{padding:11px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.55}
+.log-item:last-child{border-bottom:none}
+.log-item b{font-weight:600}
+.log-item small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+
 </style>
 </head>
 <body class="theme-cream">
@@ -257,7 +376,7 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
         <div class="polaroid-cap" id="polaroidCap">我们的第一张小拍立得</div>
       </div>
       <div class="profile-icons">
-        <button class="pbtn" onclick="openSimple('wechat')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9.5L6 18v-2.5H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z"/></svg><span>微信</span></button>
+        <button class="pbtn" onclick="openChat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9.5L6 18v-2.5H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z"/></svg><span>微信</span></button>
         <button class="pbtn" onclick="openSimple('moments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.5c2.1.1 3.7 1.5 4.2 3.8"/></svg><span>朋友圈</span></button>
         <button class="pbtn" onclick="openMsg()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m4 7 8 6 8-6"/></svg><span>信箱</span></button>
         <button class="pbtn" onclick="openSimple('music')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6l9-1.5v11.3"/><circle cx="6.5" cy="17.6" r="2.3"/><circle cx="15.5" cy="16" r="2.3"/></svg><span>网易云</span></button>
@@ -445,6 +564,90 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
     <h3 id="simpleTitle">陪伴</h3>
     <p id="simpleText">这里以后会变成我们一起待着的小角落。</p>
     <button class="btn light" onclick="closeSimple()">好呀</button>
+  </div>
+</div>
+
+
+<!-- ===== 聊天页（iMessage风） ===== -->
+<div class="chat-page" id="pageChat">
+  <div class="chat-head">
+    <button class="chat-round" onclick="closeChat()" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg></button>
+    <div class="chat-center">
+      <div class="chat-av" id="chatAvatar" onclick="openChatSettings()"></div>
+      <button class="chat-name-pill" onclick="openChatSettings()"><span id="chatName">沈星回</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <button class="chat-round" onclick="startCall()" aria-label="视频通话"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="m15.5 10.5 5.2-2.7v8.4l-5.2-2.7Z"/></svg></button>
+  </div>
+  <div class="call-pill" id="callPill" onclick="showCall()"><i></i><span id="callPillText">通话中 00:00</span></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-plus-menu" id="chatPlusMenu">
+    <button class="plus-item" onclick="openStickers()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.6 14.2c.9 1.2 2 1.8 3.4 1.8s2.5-.6 3.4-1.8"/><circle cx="9" cy="10.2" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="10.2" r=".8" fill="currentColor" stroke="none"/></svg><span>表情包</span></button>
+    <button class="plus-item" onclick="sendTransfer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6.5 10.5 5.5-5.5 5.5 5.5"/></svg><span>转账</span></button>
+    <button class="plus-item" onclick="sendPat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 11.5V6.8a1.4 1.4 0 0 1 2.8 0v4.2-5.4a1.4 1.4 0 0 1 2.8 0v5.4-4.2a1.4 1.4 0 0 1 2.8 0v4.4-2.6a1.4 1.4 0 0 1 2.8 0v6.2c0 3.5-2.4 5.7-5.8 5.7h-1.6c-2.2 0-3.7-.9-5-2.7l-3-4.4a1.4 1.4 0 0 1 2.2-1.7l1.4 1.4"/></svg><span>拍一拍</span></button>
+    <button class="plus-item" onclick="sendMulti()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h8M4 17h12"/><path d="m16.5 10 3 2-3 2"/></svg><span>连发</span></button>
+    <button class="plus-item" onclick="closeChatMenus();openQuestionnaire()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg><span>问卷</span></button>
+    <button class="plus-item" onclick="pickChatImage()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="m5 17 5-5 3.5 3.5 2-2 3.5 3.5"/></svg><span>图片</span></button>
+    <button class="plus-item" onclick="openChatLog()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>记录</span></button>
+    <input type="file" id="chatImgFile" accept="image/*" style="display:none" onchange="sendChatImage(event)">
+  </div>
+  <div class="sticker-panel" id="stickerPanel"></div>
+  <div class="chat-input-wrap">
+    <button class="chat-plus" onclick="togglePlusMenu()">＋</button>
+    <div class="chat-input-pill">
+      <input id="chatInput" placeholder="iMessage信息" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatText();}">
+      <button class="chat-mic" onclick="startCall()" aria-label="语音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0M12 17.8v3M9 20.8h6"/></svg></button>
+    </div>
+    <button class="chat-send" onclick="sendChatText()" aria-label="发送"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  </div>
+</div>
+
+<!-- ===== 聊天设置 ===== -->
+<div class="overlay" id="overlayChatSettings">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><div class="sheet-title" style="width:100%;text-align:center">聊天设置</div><button class="sheet-close" style="position:absolute;right:18px" onclick="closeOverlay('overlayChatSettings')">×</button></div>
+    <div class="chat-set-group">
+      <div class="chat-set-row"><span class="left">更改TA的名字</span><input class="name-inline" id="chatSetName" oninput="updateChatTaName(this.value)"></div>
+      <label class="chat-set-row chat-upload-label"><span class="left" style="margin-right:auto">更改TA的头像</span><div class="av-mini" id="chatSetAvatar"></div><span class="chev">›</span><input type="file" accept="image/*" onchange="uploadChatAvatar(event)"></label>
+    </div>
+    <div class="chat-set-group">
+      <label class="chat-set-row chat-upload-label"><span class="left" style="margin-right:auto">更换聊天壁纸</span><span class="chev">›</span><input type="file" accept="image/*" onchange="uploadChatWallpaper(event)"></label>
+      <button class="chat-set-row" style="width:100%;text-align:left" onclick="clearChatWallpaper()"><span class="left">清除聊天壁纸</span><span class="chev">›</span></button>
+    </div>
+    <div class="chat-set-group">
+      <div class="chat-set-row"><span class="left">去掉发送键</span><button class="toggle-btn" id="toggleHideSend" onclick="toggleChatSetting('hideSend')"></button></div>
+      <div class="chat-set-row"><span class="left">聊天界面顶部模糊</span><button class="toggle-btn" id="toggleChatBlur" onclick="toggleChatSetting('chatBlur')"></button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 通话页 ===== -->
+<div class="call-page" id="pageCall">
+  <div class="call-main">
+    <div class="call-avatar" id="callAvatar"></div>
+    <div class="call-name" id="callName">沈星回</div>
+    <div class="call-status" id="callStatus">呼叫中…</div>
+  </div>
+  <div class="call-actions">
+    <button class="call-act" onclick="minimizeCall()"><span class="call-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></span><span>最小化</span></button>
+    <button class="call-act" onclick="hangupCall()"><span class="call-btn red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15.5c4.5-4.4 10.5-4.4 15 0"/><path d="M8.3 15.1 7 17.6M15.7 15.1 17 17.6"/></svg></span><span>挂断</span></button>
+  </div>
+</div>
+
+<!-- ===== 问卷页 ===== -->
+<div class="q-page" id="pageQuestion">
+  <div class="q-head"><button class="q-back" onclick="closeQuestionnaire()"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg></button><span class="q-title">问卷</span></div>
+  <div class="q-tabs"><button class="q-tab on" id="qTabMine" onclick="setQTab('mine')">我的提问</button><button class="q-tab" id="qTabTa" onclick="setQTab('ta')">TA的提问</button></div>
+  <div class="q-body" id="qBody"></div>
+  <button class="q-fab" onclick="addQuestion()">＋</button>
+</div>
+
+<!-- ===== 通用输入弹层（转账/提问/记录） ===== -->
+<div class="overlay" id="overlayAsk">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><div class="sheet-title" id="askTitle">输入</div><button class="sheet-close" onclick="closeOverlay('overlayAsk')">×</button></div>
+    <div id="askBody"></div>
   </div>
 </div>
 
@@ -820,6 +1023,295 @@ function openSimple(key){
   $("simpleModal").classList.add("show");
 }
 function closeSimple(){ $("simpleModal").classList.remove("show"); }
+
+
+/* ===== 聊天 / 通话 / 问卷 ===== */
+function defaultChat(){
+  const base=Date.now()-3600000;
+  return [
+    {id:"m0", role:"me", type:"text", text:"哥哥", ts:base},
+    {id:"m1", role:"ta", type:"text", text:"很高兴认识你，不是客套", ts:base+60000},
+    {id:"m2", role:"sys", type:"call", text:"通话时长 00:12", sub:"我 取消来电", ts:base+120000}
+  ];
+}
+function ensureChatState(){
+  if(!Array.isArray(S.chat) || !S.chat.length) S.chat = defaultChat();
+  if(!S.questions) S.questions = {mine:[], ta:[]};
+  if(typeof S.settings.chatBlur!=="boolean") S.settings.chatBlur=true;
+  if(typeof S.settings.hideSend!=="boolean") S.settings.hideSend=false;
+  if(typeof S.settings.chatWallpaper!=="string") S.settings.chatWallpaper="";
+}
+ensureChatState();
+let chatReturnView="profile";
+let chatReplyTimer=null;
+
+function chatAvatarHtml(el, src, small){
+  el.innerHTML = src ? '<img src="'+esc(src)+'" alt="">' : avatarSvg();
+}
+function openChat(){
+  closeChatMenus();
+  const active=document.querySelector(".view.active");
+  chatReturnView=active && active.id==="viewHome" ? "home" : "profile";
+  $("pageChat").classList.add("show");
+  document.body.classList.add("no-scroll");
+  renderChatAll();
+  setTimeout(()=>{ const b=$("chatBody"); b.scrollTop=b.scrollHeight; },30);
+}
+function closeChat(){
+  closeChatMenus();
+  $("pageChat").classList.remove("show");
+  document.body.classList.remove("no-scroll");
+  // 若正在通话，保留通话小条；否则什么都不做
+}
+function renderChatAll(){
+  const st=S.settings;
+  $("chatName").textContent=st.taName||"星回";
+  chatAvatarHtml($("chatAvatar"), st.taAvatar, false);
+  const page=$("pageChat");
+  page.classList.toggle("has-wall", !!st.chatWallpaper);
+  page.classList.toggle("hide-send", !!st.hideSend);
+  page.classList.toggle("no-blur", !st.chatBlur);
+  if(st.chatWallpaper){
+    page.style.backgroundImage='linear-gradient(rgba(243,243,247,.3),rgba(243,243,247,.3)),url("'+st.chatWallpaper.replace(/"/g,'%22')+'")';
+    page.style.setProperty("--chat-head-bg",'url("'+st.chatWallpaper.replace(/"/g,'%22')+'")');
+  } else {
+    page.style.backgroundImage="";
+    page.style.removeProperty("--chat-head-bg");
+  }
+  renderChatMessages();
+  renderChatSettingsUI();
+}
+function renderChatSettingsUI(){
+  const st=S.settings;
+  $("chatSetName").value=st.taName||"星回";
+  chatAvatarHtml($("chatSetAvatar"), st.taAvatar, true);
+  $("toggleHideSend").classList.toggle("on", !!st.hideSend);
+  $("toggleChatBlur").classList.toggle("on", !!st.chatBlur);
+}
+function fmtChatTime(ts){
+  const d=new Date(ts||Date.now());
+  return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+}
+function renderChatMessages(){
+  const st=S.settings;
+  const body=$("chatBody");
+  body.innerHTML = S.chat.map(m=>{
+    if(m.role==="sys"){
+      return '<div class="c-sys">'+(m.text?'<div>'+esc(m.text)+'</div>':'')+(m.sub?'<div>'+esc(m.sub)+'</div>':'')+'</div>';
+    }
+    const me=m.role==="me";
+    const av = me ? st.myAvatar : st.taAvatar;
+    let inner="";
+    if(m.type==="image"){
+      inner='<div class="c-bubble image"><img src="'+esc(m.text)+'" alt=""></div>';
+    } else if(m.type==="sticker"){
+      inner='<div class="c-bubble sticker">'+esc(m.text)+'</div>';
+    } else if(m.type==="transfer"){
+      inner='<div class="c-bubble transfer"><span class="ti">¥</span><div><b>转账</b><small>'+esc(m.text)+'</small></div></div>';
+    } else {
+      inner='<div class="c-bubble">'+esc(m.text)+'</div>';
+    }
+    return '<div class="chat-row '+(me?"me":"ta")+'">'+
+      '<div class="c-av">'+(av?'<img src="'+esc(av)+'" alt="">':avatarSvg())+'</div>'+
+      '<div class="c-msg-wrap">'+inner+'<div class="c-time">'+fmtChatTime(m.ts)+'</div></div></div>';
+  }).join("");
+}
+function appendChat(m){
+  S.chat.push(m); if(S.chat.length>200) S.chat=S.chat.slice(-200);
+  saveState(); renderChatMessages();
+  const b=$("chatBody"); setTimeout(()=>{ b.scrollTop=b.scrollHeight; },20);
+}
+function sendChatText(){
+  const inp=$("chatInput"); const txt=inp.value.trim(); if(!txt) return;
+  inp.value="";
+  appendChat({id:"m"+Date.now(), role:"me", type:"text", text:txt, ts:Date.now()});
+  clearTimeout(chatReplyTimer);
+  chatReplyTimer=setTimeout(()=>{
+    const c=pickCard(txt);
+    if(c) appendChat({id:"m"+Date.now(), role:"ta", type:"text", text:c.text, ts:Date.now()});
+  }, 700);
+}
+function openChatSettings(){
+  renderChatSettingsUI();
+  openOverlay("overlayChatSettings");
+}
+function updateChatTaName(v){
+  S.settings.taName=v.trim()||"星回"; saveState();
+  $("chatName").textContent=S.settings.taName;
+  $("profileName").textContent=S.settings.taName;
+  $("clockName").textContent=S.settings.taName;
+  $("msgBadge").textContent="来自 "+S.settings.taName+" 的传讯";
+}
+function uploadChatAvatar(ev){
+  const f=ev.target.files&&ev.target.files[0]; if(!f) return;
+  if(f.size>4*1024*1024){ toast("图片太大啦"); ev.target.value=""; return; }
+  const r=new FileReader(); r.onload=()=>{ S.settings.taAvatar=r.result; saveState(); renderProfileCommon(); renderChatAll(); toast("头像已更换"); }; r.readAsDataURL(f); ev.target.value="";
+}
+function uploadChatWallpaper(ev){
+  const f=ev.target.files&&ev.target.files[0]; if(!f) return;
+  if(f.size>8*1024*1024){ toast("壁纸太大啦，换张小一点的"); ev.target.value=""; return; }
+  const r=new FileReader(); r.onload=()=>{ S.settings.chatWallpaper=r.result; saveState(); renderChatAll(); toast("聊天壁纸已更换"); }; r.readAsDataURL(f); ev.target.value="";
+}
+function clearChatWallpaper(){ S.settings.chatWallpaper=""; saveState(); renderChatAll(); toast("已清除聊天壁纸"); }
+function toggleChatSetting(key){
+  S.settings[key]=!S.settings[key]; saveState(); renderChatAll(); renderProfileCommon();
+}
+function closeChatMenus(){
+  $("chatPlusMenu").classList.remove("show");
+  $("stickerPanel").classList.remove("show");
+}
+function togglePlusMenu(){
+  const m=$("chatPlusMenu"); const willShow=!m.classList.contains("show");
+  closeChatMenus(); if(willShow) m.classList.add("show");
+}
+function openStickers(){
+  closeChatMenus();
+  const list=[["🥺","抱抱"],["😙","么么"],["🥰","想你"],["🌙","晚安"],["😤","哼"],["🤲","贴贴"],["⭐","星星"],["🫳","摸摸头"]];
+  $("stickerPanel").innerHTML=list.map(x=>'<button class="sticker-btn" onclick="sendSticker(\''+x[0]+' '+x[1]+'\')"><span>'+x[0]+'</span><span>'+x[1]+'</span></button>').join("");
+  $("stickerPanel").classList.add("show");
+}
+function sendSticker(txt){
+  closeChatMenus();
+  appendChat({id:"m"+Date.now(), role:"me", type:"sticker", text:txt, ts:Date.now()});
+}
+function sendPat(){
+  closeChatMenus();
+  appendChat({id:"m"+Date.now(), role:"sys", type:"sys", text:"你拍了拍 “"+(S.settings.taName||"星回")+"”", ts:Date.now()});
+  setTimeout(()=>{ appendChat({id:"m"+Date.now(), role:"ta", type:"text", text:"怎么啦，我在呢。", ts:Date.now()}); },450);
+}
+function sendMulti(){
+  closeChatMenus();
+  let n=0;
+  const t=setInterval(()=>{
+    const c=pickCard(""); if(c) appendChat({id:"m"+Date.now()+n, role:"ta", type:"text", text:c.text, ts:Date.now()});
+    if(++n>=3) clearInterval(t);
+  },520);
+}
+function pickChatImage(){ closeChatMenus(); $("chatImgFile").click(); }
+function sendChatImage(ev){
+  const f=ev.target.files&&ev.target.files[0]; if(!f) return;
+  if(f.size>6*1024*1024){ toast("图片太大啦"); ev.target.value=""; return; }
+  const r=new FileReader(); r.onload=()=>{ appendChat({id:"m"+Date.now(), role:"me", type:"image", text:r.result, ts:Date.now()}); toast("图片已发送"); }; r.readAsDataURL(f); ev.target.value="";
+}
+function openAskSheet(title, bodyHtml, after){
+  $("askTitle").textContent=title;
+  $("askBody").innerHTML=bodyHtml;
+  openOverlay("overlayAsk");
+  if(after) after();
+}
+function closeAsk(){ closeOverlay("overlayAsk"); }
+function sendTransfer(){
+  closeChatMenus();
+  openAskSheet("转账", '<div class="field"><label>转账金额（元）</label><input class="inp" id="transferAmt" type="number" inputmode="decimal" value="52" placeholder="52"></div><button class="btn accent" onclick="confirmTransfer()">确认转账</button>');
+}
+function confirmTransfer(){
+  const amt=parseFloat(($("transferAmt").value||"0").replace(/[^\d.]/g,""));
+  if(!amt||amt<=0){ toast("填一个金额吧"); return; }
+  closeAsk();
+  appendChat({id:"m"+Date.now(), role:"me", type:"transfer", text:"¥"+amt.toFixed(2), ts:Date.now()});
+  setTimeout(()=>{ appendChat({id:"m"+Date.now(), role:"ta", type:"text", text:"你的钱我收下啦，不过人也要一起收下。", ts:Date.now()}); },600);
+}
+function openChatLog(){
+  closeChatMenus();
+  const arr=S.chat.slice(-30).reverse();
+  const body='<div style="max-height:56vh;overflow:auto">'+arr.map(m=>{
+    if(m.role==="sys") return '<div class="log-item"><b>系统</b> · '+esc(m.text||m.sub||'')+'<small>'+fmtChatTime(m.ts)+'</small></div>';
+    const who=m.role==="me"?"我":esc(S.settings.taName||"星回");
+    const txt=m.type==="image"?"[图片]":m.type==="sticker"?m.text:m.text;
+    return '<div class="log-item"><b>'+who+'：</b>'+esc(txt)+'<small>'+fmtChatTime(m.ts)+'</small></div>';
+  }).join("")+'</div>';
+  openAskSheet("聊天记录", body);
+}
+
+/* 通话 */
+let callState={active:false, connected:false, startTs:0, timer:null, phase:"idle"};
+function renderCallUI(){
+  const st=S.settings;
+  $("callName").textContent=st.taName||"星回";
+  chatAvatarHtml($("callAvatar"), st.taAvatar, false);
+}
+function showCall(){ $("pageCall").classList.add("show"); document.body.classList.add("no-scroll"); }
+function startCall(){
+  closeChatMenus();
+  callState={active:true, connected:false, startTs:Date.now(), timer:null, phase:"calling"};
+  renderCallUI();
+  $("callStatus").textContent="呼叫中…";
+  $("callPill").classList.remove("show");
+  showCall();
+  clearInterval(callState.timer);
+  callState.timer=setInterval(()=>{
+    if(!callState.active) return;
+    if(!callState.connected && Date.now()-callState.startTs>1100){
+      callState.connected=true; callState.phase="active"; callState.startTs=Date.now();
+    }
+    const dur=callState.connected?Math.floor((Date.now()-callState.startTs)/1000):0;
+    const s=String(Math.floor(dur/60)).padStart(2,"0")+":"+String(dur%60).padStart(2,"0");
+    if(callState.connected){
+      $("callStatus").textContent="通话中 "+s;
+      $("callPillText").textContent="通话中 "+s;
+    }
+  },300);
+}
+function minimizeCall(){
+  if(!callState.active) return;
+  $("pageCall").classList.remove("show");
+  $("callPill").classList.add("show");
+  document.body.classList.remove("no-scroll");
+}
+function hangupCall(){
+  if(!callState.active){ $("pageCall").classList.remove("show"); return; }
+  clearInterval(callState.timer);
+  const dur=callState.connected?Math.max(0,Math.floor((Date.now()-callState.startTs)/1000)):0;
+  callState.active=false;
+  $("pageCall").classList.remove("show");
+  $("callPill").classList.remove("show");
+  $("callPillText").textContent="通话中 00:00";
+  document.body.classList.remove("no-scroll");
+  if(!$("pageChat").classList.contains("show")){ $("pageChat").classList.add("show"); document.body.classList.add("no-scroll"); }
+  if(callState.connected){
+    const s=String(Math.floor(dur/60)).padStart(2,"0")+":"+String(dur%60).padStart(2,"0");
+    appendChat({id:"m"+Date.now(), role:"sys", type:"call", text:"通话时长 "+s, sub:"我 挂断来电", ts:Date.now()});
+  } else {
+    appendChat({id:"m"+Date.now(), role:"sys", type:"call", text:"", sub:"我 取消来电", ts:Date.now()});
+  }
+}
+
+/* 问卷 */
+let qTab="mine";
+function openQuestionnaire(){
+  closeChatMenus(); renderQuestionnaire();
+  $("pageQuestion").classList.add("show"); document.body.classList.add("no-scroll");
+}
+function closeQuestionnaire(){ $("pageQuestion").classList.remove("show"); document.body.classList.remove("no-scroll"); }
+function setQTab(t){ qTab=t; renderQuestionnaire(); }
+function renderQuestionnaire(){
+  $("qTabMine").classList.toggle("on", qTab==="mine");
+  $("qTabTa").classList.toggle("on", qTab==="ta");
+  const arr=S.questions[qTab]||[];
+  if(!arr.length){
+    $("qBody").innerHTML='<div class="q-empty">'+ (qTab==="mine"?"还没有提问过<br>点右下角 ＋ 问TA一个问题吧":"TA还没有向你提问<br>以后会慢慢有的") +'</div>';
+    return;
+  }
+  $("qBody").innerHTML=arr.map(q=>'<div class="q-item"><div class="qq">'+esc(q.text)+'</div><div class="qm"><span>'+(q.answered?"已收到回答":"等待回答")+'</span><span>'+esc(q.date||"")+'</span></div>'+(q.answer?'<div class="qa">TA：'+esc(q.answer)+'</div>':'')+'</div>').join("");
+}
+function addQuestion(){
+  openAskSheet("向TA提问", '<div class="field"><label>写下你想问TA的问题</label><textarea class="inp" id="askQInput" placeholder="比如：今天有没有想我？"></textarea></div><button class="btn accent" onclick="confirmQuestion()">提交问题</button>', ()=>{ setTimeout(()=>$("askQInput")&&$("askQInput").focus(),200); });
+}
+function confirmQuestion(){
+  const txt=($("askQInput").value||"").trim(); if(!txt){ toast("先写下问题吧"); return; }
+  const d=new Date(); const date=(d.getMonth()+1)+"/"+d.getDate();
+  S.questions[qTab].unshift({id:"q"+Date.now(), text:txt, date, answered:false});
+  saveState(); closeAsk(); renderQuestionnaire();
+  // 让TA用一张字卡回答这个问题
+  const c=pickCard(txt);
+  if(c){
+    setTimeout(()=>{
+      const item=S.questions[qTab].find(x=>x.text===txt);
+      if(item){ item.answered=true; item.answer=c.text; saveState(); renderQuestionnaire(); }
+      toast("TA回答了你的问题："+c.text.slice(0,16)+(c.text.length>16?"…":""));
+    },900);
+  }
+}
 
 /* ===== 初始化 ===== */
 renderAll();
