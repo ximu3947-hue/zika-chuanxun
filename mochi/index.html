@@ -2735,6 +2735,26 @@ color:#666; cursor:pointer; font-family:inherit; font-weight:600;
 min-height:38px;
 }
 .cc-g-chip.sel { background:#111; color:#fff; border-color:#111; }
+.cc-scope-pills { display:flex; gap:8px; overflow-x:auto; padding:8px 12px 2px; scrollbar-width:none; flex-shrink:0; }
+.cc-scope-pills::-webkit-scrollbar { display:none; }
+.cc-scope-pill { flex:0 0 auto; padding:8px 16px; border-radius:99px; border:1px solid rgba(0,0,0,.1); background:rgba(255,255,255,.9); color:#555; font:600 13px inherit; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.cc-scope-pill.sel { background:#111; color:#fff; border-color:#111; }
+.cc-g-chip .ccg-ops { display:inline-flex; align-items:center; gap:2px; margin-left:2px; }
+.ccg-op { border:none; background:transparent; color:inherit; opacity:.55; font:700 13px/1 inherit; padding:3px 4px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ccg-op:active { opacity:1; }
+.cc-g-add { border-style:dashed; color:#555; }
+.cc-quick-add { display:flex; gap:8px; padding:0 12px 8px; flex-shrink:0; }
+.cc-quick-add textarea { flex:1; min-width:0; min-height:82px; box-sizing:border-box; border:1px solid rgba(0,0,0,.08); border-radius:16px; padding:10px 12px; font:inherit; font-size:13px; line-height:1.55; resize:none; background:rgba(255,255,255,.92); color:#222; outline:none; }
+.cc-quick-add textarea:focus, .cc-quick-add .ce-box:focus { border-color:rgba(0,0,0,.22); }
+.cc-quick-add .ce-box { flex:1; min-width:0; box-sizing:border-box; min-height:82px; max-height:180px; overflow:auto; border:1px solid rgba(0,0,0,.08); border-radius:16px; padding:10px 12px; font-size:13px; line-height:1.55; background:rgba(255,255,255,.92); color:#222; outline:none; white-space:pre-wrap; word-break:break-word; }
+.cc-quick-btns { display:flex; flex-direction:column; gap:8px; width:62px; flex-shrink:0; }
+.cc-quick-btn { flex:1; border:1px solid rgba(0,0,0,.1); border-radius:16px; background:rgba(255,255,255,.95); color:#222; font:600 13px inherit; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.cc-quick-btn.primary { background:#111; color:#fff; border-color:#111; }
+.cc-quick-btn:active { opacity:.8; }
+.cc-count-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 15px 8px; font-size:12px; color:#888; flex-shrink:0; }
+.cc-count-row .lnk { color:#333; font-weight:700; cursor:pointer; padding:3px 2px; }
+#cc-more-tools[hidden] { display:none; }
+#cc-quick-add[hidden] { display:none; }
 .cc-img {
 width:52px; height:52px; border-radius:10px; object-fit:cover; display:block;
 border:1px solid rgba(0,0,0,.06);
@@ -9672,35 +9692,51 @@ transition-duration: .01ms !important;
         <span class="ch-back" id="cc-back">
           <svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </span>
-        <span class="ch-name" id="cc-page-title">自定义聊天字卡</span>
+        <span class="ch-name" id="cc-page-title">字卡管理</span>
+      </div>
+      <div class="cc-scope-pills" id="cc-scope-pills">
+        <button type="button" class="cc-scope-pill" data-scope="public">通用</button>
+        <button type="button" class="cc-scope-pill" data-scope="own" id="cc-scope-own-pill">专属</button>
+        <button type="button" class="cc-scope-pill" data-scope="system">系统</button>
       </div>
       <div class="card-tabs" id="cc-tabs">
-        <button class="cc-tab sel" data-type="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>主字卡</button>
-        <button class="cc-tab" data-type="kaomoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0z"/><path d="M8.5 9.5l.01.01M15.5 9.5l.01.01"/><path d="M8.5 15a4.5 4.5 0 007 0"/></svg>颜文字</button>
-        <button class="cc-tab" data-type="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5l.01.01M15 9.5l.01.01"/></svg>emoji</button>
-        <button class="cc-tab" data-type="sticker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5l.01.01M15 9.5l.01.01"/></svg>表情包</button>
-        <button class="cc-tab" data-type="image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg>图片</button>
-        <button class="cc-tab" data-type="poke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18"/><circle cx="12" cy="12" r="2"/></svg>拍一拍</button>
-        <button class="cc-tab" data-type="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>语音</button>
-      </div>
-      <div class="cc-toolbar">
-        <button class="cc-tool" id="cc-new-group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 100 8 4 4 0 000-8z"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.3 1a7 7 0 00-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 00-2 1.2l-2.3-1-2 3.4 2 1.6A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.3-1a7 7 0 002 1.2l.4 2.6h4l.4-2.6a7 7 0 002-1.2l2.3 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>管理分组</button>
-        <button class="cc-tool" id="cc-import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>批量导入</button>
-        <button class="cc-tool" id="cc-import-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>链接导入</button>
-      </div>
-      <div class="cc-toolbar">
-        <button class="cc-tool" id="cc-manage-cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>管理字卡</button>
-        <button class="cc-tool" id="cc-dedupe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/><path d="M10 13.5l1.5 1.5L16 10"/></svg>去重复</button>
-        <button class="cc-tool" id="cc-export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 5v12"/></svg>导出数据</button>
-        <button class="cc-tool" id="cc-import-data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 5v12"/></svg>导入数据</button>
-        <button class="cc-tool cc-tool-danger" id="cc-clear-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>清除全部</button>
-      </div>
-      <div class="cc-groups-bar" id="cc-groups-bar">
-        <span class="cc-g-chip sel" data-g="">全部</span>
+        <button class="cc-tab sel" data-type="text">字卡</button>
+        <button class="cc-tab" data-type="emoji">Emoji 表情</button>
+        <button class="cc-tab" data-type="poke">拍一拍</button>
+        <button class="cc-tab" data-type="kaomoji">颜文字</button>
+        <button class="cc-tab" data-type="sticker">表情包</button>
+        <button class="cc-tab" data-type="image">图片</button>
+        <button class="cc-tab" data-type="voice">语音</button>
       </div>
       <div class="card-search glass">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <input class="card-search-input" id="cc-search-input" placeholder="搜索字卡" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="cc-groups-bar" id="cc-groups-bar">
+        <span class="cc-g-chip sel" data-g="">全部</span>
+      </div>
+      <div class="cc-quick-add" id="cc-quick-add">
+        <textarea id="cc-quick-input" placeholder="每行一张字卡，一行「内容|分组」；长按可粘贴，或点右侧粘贴"></textarea>
+        <div class="cc-quick-btns">
+          <button type="button" class="cc-quick-btn" id="cc-quick-paste">粘贴</button>
+          <button type="button" class="cc-quick-btn primary" id="cc-quick-add-btn">添加</button>
+        </div>
+      </div>
+      <div class="cc-count-row">
+        <span id="cc-count-text">当前 0 张 · 显示 0 条</span>
+        <span><span class="lnk" id="cc-manage-link">管理</span> · <span class="lnk" id="cc-import-json-link">导入 JSON</span></span>
+      </div>
+      <div id="cc-more-tools" hidden>
+        <div class="cc-toolbar">
+          <button class="cc-tool" id="cc-new-group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 100 8 4 4 0 000-8z"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.3 1a7 7 0 00-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 00-2 1.2l-2.3-1-2 3.4 2 1.6A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.3-1a7 7 0 002 1.2l.4 2.6h4l.4-2.6a7 7 0 002-1.2l2.3 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>管理分组</button>
+          <button class="cc-tool" id="cc-import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>导入文件</button>
+          <button class="cc-tool" id="cc-import-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>链接导入</button>
+          <button class="cc-tool" id="cc-manage-cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>管理字卡</button>
+          <button class="cc-tool" id="cc-dedupe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/><path d="M10 13.5l1.5 1.5L16 10"/></svg>去重复</button>
+          <button class="cc-tool" id="cc-export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 5v12"/></svg>导出数据</button>
+          <button class="cc-tool" id="cc-import-data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 5v12"/></svg>导入数据</button>
+          <button class="cc-tool cc-tool-danger" id="cc-clear-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>清除全部</button>
+        </div>
       </div>
       <div class="card-list" id="cc-list">
         <!-- 字卡由 JS 按分类渲染 -->
@@ -32652,6 +32688,45 @@ img.onerror = () => resolve(null);
 img.src = dataUrl;
 });
 }
+function renameCcGroup(gname) {
+if (!window.openModal) return;
+window.openModal('重命名分组', gname, (v) => {
+const name = String(v == null ? '' : v).trim();
+if (!name) return;
+if (name === gname) return;
+if ((groups[cur] || []).some(g => g[0] === name)) { toast('分组「' + name + '」已存在'); return; }
+const g = (groups[cur] || []).find(x => x[0] === gname);
+if (!g) return;
+const oldName = g[0];
+g[0] = name;
+if (curGroup === oldName) curGroup = name;
+if (selected.size) {
+const newSel = new Set();
+selected.forEach(k => {
+const sep = k.indexOf('\u0001');
+if (sep > 0 && k.slice(0, sep) === oldName) newSel.add(name + '\u0001' + k.slice(sep + 1));
+else newSel.add(k);
+});
+selected.clear(); newSel.forEach(k => selected.add(k));
+}
+saveGroups(groups);
+renderGroupsBar();
+render();
+toast('已重命名为「' + name + '」');
+});
+}
+function deleteCcGroup(gname) {
+if (!window.openModal) return;
+window.openModal('删除分组「' + gname + '」及其全部字卡？', '', () => {
+const wasCur = curGroup === gname;
+groups[cur] = (groups[cur] || []).filter(([g]) => g !== gname);
+if (wasCur) curGroup = '';
+saveGroups(groups);
+renderGroupsBar();
+render();
+toast('已删除分组「' + gname + '」');
+}, { noInput: true });
+}
 function renderGroupsBar() {
 if (!groupsBar) return;
 groupsBar.innerHTML = '';
@@ -32661,15 +32736,45 @@ const chips = [['', '全部', allCount]].concat(grps.map(g => [g[0], g[0], Array
 chips.forEach(([val, label, n]) => {
 const c = document.createElement('span');
 c.className = 'cc-g-chip' + (curGroup === val ? ' sel' : '');
+if (!val) {
 c.textContent = label + ' (' + n + ')';
+} else {
+c.innerHTML = '<span>' + esc(label) + ' (' + n + ')</span>' +
+'<span class="ccg-ops"><button type="button" class="ccg-op ccg-edit" title="重命名分组">✎</button>' +
+'<button type="button" class="ccg-op ccg-del" title="删除分组">×</button></span>';
+}
 c.addEventListener('click', () => {
 curGroup = val;
 if (manageMode) { selected.clear(); updateCount(); }
 renderGroupsBar();
 render();
 });
+if (val) {
+const eb = c.querySelector('.ccg-edit');
+const db = c.querySelector('.ccg-del');
+if (eb) eb.addEventListener('click', (e) => { e.stopPropagation(); renameCcGroup(label); });
+if (db) db.addEventListener('click', (e) => { e.stopPropagation(); deleteCcGroup(label); });
+}
 groupsBar.appendChild(c);
 });
+const add = document.createElement('span');
+add.className = 'cc-g-chip cc-g-add';
+add.textContent = '+ 新分组';
+add.addEventListener('click', () => {
+if (window.openModal) {
+window.openModal('新建分组', '', (v) => {
+const name = String(v == null ? '' : v).trim();
+if (!name) return;
+if (!groups[cur]) groups[cur] = [];
+if (groups[cur].some(g => g[0] === name)) { toast('分组「' + name + '」已存在'); return; }
+groups[cur].push([name, []]);
+saveGroups(groups);
+renderGroupsBar();
+render();
+});
+}
+});
+groupsBar.appendChild(add);
 }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 const ICON_EYE_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -32879,6 +32984,18 @@ renderGroupsBar();
 const total = totalCount(groups);
 const totalEl = document.getElementById('cc-total');
 if (totalEl) totalEl.textContent = total + ' 张';
+const cg = groups[cur] || [];
+const curTotal = cg.reduce((s, g) => s + ((g && Array.isArray(g[1])) ? g[1].length : 0), 0);
+let shownCount = 0;
+cg.forEach(([gname, arr]) => {
+if (curGroup && gname !== curGroup) return;
+(arr || []).forEach(c => {
+if (q && !((typeof c === 'string' && c.indexOf('data:') !== 0) && c.indexOf(q) >= 0)) return;
+shownCount++;
+});
+});
+const cntEl = document.getElementById('cc-count-text');
+if (cntEl) cntEl.textContent = '当前 ' + curTotal + ' 张 · 显示 ' + shownCount + ' 条';
 refreshLibCounts(false);
 }
 function groupBlockNodes(gname) {
@@ -33154,6 +33271,7 @@ const s1 = document.getElementById('cc-search-input');
 const s2 = document.getElementById('chatcard-search');
 if (s1) s1.value = '';
 if (s2) s2.value = '';
+updateCcQuickAdd();
 renderGroupsBar();
 render();
 });
@@ -34433,8 +34551,154 @@ playingAudio.addEventListener('ended', stopPlay);
 playingAudio.addEventListener('error', stopPlay);
 playingAudio.play().catch(() => { stopPlay(); toast('播放失败'); });
 });
+updateCcQuickAdd();
 renderGroupsBar();
 render();
+function updateCcQuickAdd() {
+const box = document.getElementById('cc-quick-add');
+if (!box) return;
+const textCats = ['text', 'kaomoji', 'emoji', 'poke'];
+const show = textCats.indexOf(cur) >= 0;
+box.hidden = !show;
+const ta = document.getElementById('cc-quick-input');
+if (ta) {
+ta.placeholder = cur === 'text' ? '每行一张字卡，一行「内容|分组」；长按可粘贴，或点右侧粘贴'
+: cur === 'emoji' ? '每行一个 Emoji 表情，可写「表情|分组」；长按可粘贴，或点右侧粘贴'
+: cur === 'poke' ? '每行一句拍一拍，可写「内容|分组」；长按可粘贴，或点右侧粘贴'
+: '每行一个颜文字，可写「颜文字|分组」；长按可粘贴，或点右侧粘贴';
+try { if (ta.__ceBox) ta.__ceBox.setAttribute('data-ph', ta.placeholder); } catch (e) {}
+}
+refreshScopePills();
+}
+function refreshScopePills() {
+const ownPill = document.getElementById('cc-scope-own-pill');
+if (ownPill) {
+let nm = '';
+try { const el = document.getElementById('lbl-partner'); nm = el ? String(el.textContent || '').trim() : ''; } catch (e) {}
+ownPill.textContent = (nm && nm !== 'TA' && nm !== '我') ? nm : '专属';
+}
+document.querySelectorAll('#cc-scope-pills .cc-scope-pill').forEach(b => {
+const sc = b.dataset.scope;
+b.classList.toggle('sel', sc === ccScope);
+});
+}
+function parseQuickInput(raw) {
+const txt = String(raw || '').trim();
+if (/^[\[{]/.test(txt)) return parseMochiBatchInput(txt);
+const cards = [];
+let curG = '';
+txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
+const hm = line.match(/^#\s+(\S.*)$/);
+if (hm && line.length <= 60) { curG = hm[1].trim(); return; }
+const bm = line.match(/^【(.*?)】\s*(.*)$/);
+if (bm && bm[1].trim()) {
+const gn = bm[1].trim();
+if (bm[2].trim()) cards.push({ g: gn, t: bm[2].trim() });
+else curG = gn;
+return;
+}
+const p = line.indexOf('|');
+if (p > 0) {
+const a = line.slice(0, p).trim();
+const b = line.slice(p + 1).trim();
+if (a && b) {
+const ex = groups[cur] || [];
+const aIs = ex.some(g => g[0] === a);
+const bIs = ex.some(g => g[0] === b);
+if (aIs && !bIs) cards.push({ g: a, t: b });
+else cards.push({ g: b, t: a });
+return;
+}
+}
+cards.push({ g: curG || curGroup || '未分组', t: line });
+});
+return { cards: cards, headingSeen: false, isJson: false };
+}
+function quickAddCards() {
+if (['text', 'kaomoji', 'emoji', 'poke'].indexOf(cur) < 0) { toast('当前分类请用「导入文件」或上传'); return; }
+const ta = document.getElementById('cc-quick-input');
+if (!ta) return;
+const raw = (ta.value || '').trim();
+if (!raw) { toast('先粘贴或输入字卡'); return; }
+const parsed = parseQuickInput(raw);
+const items = parsed.cards || [];
+if (!items.length) { toast('没有可添加的内容'); return; }
+if (!groups[cur]) groups[cur] = [];
+let added = 0, dup = 0, newG = 0;
+const getG = (gname) => {
+let g = groups[cur].find(x => x[0] === gname);
+if (!g) { g = [gname, []]; groups[cur].push(g); newG++; }
+return g;
+};
+items.forEach(it => {
+const t = String(it.t == null ? '' : it.t).trim();
+if (!t) return;
+const g = getG(it.g || curGroup || '未分组');
+if (g[1].indexOf(t) >= 0) { dup++; return; }
+g[1].push(t);
+added++;
+});
+if (!added) {
+if (dup) toast('这些字卡已经在分组里了（重复 ' + dup + ' 条）');
+else toast('没有可添加的内容');
+return;
+}
+ta.value = '';
+scheduleSave();
+renderGroupsBar();
+render();
+const msgs = ['已添加 ' + added + ' 张字卡'];
+if (newG) msgs.push('新建 ' + newG + ' 个分组');
+if (dup) msgs.push('跳过重复 ' + dup + ' 条');
+toast(msgs.join('，'));
+}
+(function bindQuickAdd() {
+const addBtn = document.getElementById('cc-quick-add-btn');
+if (addBtn) addBtn.addEventListener('click', quickAddCards);
+const pasteBtn = document.getElementById('cc-quick-paste');
+if (pasteBtn) pasteBtn.addEventListener('click', () => {
+const ta = document.getElementById('cc-quick-input');
+if (!ta) return;
+if (!navigator.clipboard || !navigator.clipboard.readText) {
+ta.focus();
+toast('长按输入框手动粘贴');
+return;
+}
+navigator.clipboard.readText().then(t => {
+if (!t || !t.trim()) { toast('剪贴板里没有文字'); return; }
+ta.value = (ta.value.trim() ? ta.value.replace(/\s+$/, '') + '\n' : '') + t.trim();
+ta.focus();
+toast('粘进来了，点「添加」');
+}).catch(() => {
+ta.focus();
+toast('系统不让读剪贴板，长按输入框手动粘贴');
+});
+});
+const manageLink = document.getElementById('cc-manage-link');
+if (manageLink) manageLink.addEventListener('click', () => {
+const tools = document.getElementById('cc-more-tools');
+if (!tools) return;
+tools.hidden = !tools.hidden;
+manageLink.textContent = tools.hidden ? '管理' : '收起';
+});
+const importLink = document.getElementById('cc-import-json-link');
+if (importLink) importLink.addEventListener('click', () => {
+const b = document.getElementById('cc-import');
+if (b) b.click();
+});
+document.querySelectorAll('#cc-scope-pills .cc-scope-pill').forEach(btn => {
+btn.addEventListener('click', () => {
+const sc = btn.dataset.scope;
+if (sc === 'system') {
+const d = document.getElementById('li-default-cards');
+if (d) d.click();
+return;
+}
+if (sc === ccScope) return;
+openCcPage(sc);
+});
+});
+})();
 function maybeHydrateReplyPool() {
 try {
 if (window.hydrateLibScopes) window.hydrateLibScopes(['public', 'own']);
@@ -34832,9 +35096,17 @@ ccScope = scope === 'public' ? 'public' : 'own';
 pubInvalidate();
 cur = 'text'; q = ''; curGroup = '';
 const ttl = document.getElementById('cc-page-title');
-if (ttl) ttl.textContent = ccScope === 'public' ? '公用字卡' : '专属字卡';
+if (ttl) ttl.textContent = '字卡管理';
 const s1 = document.getElementById('cc-search-input');
 if (s1) s1.value = '';
+refreshScopePills();
+updateCcQuickAdd();
+const toolsEl = document.getElementById('cc-more-tools');
+if (toolsEl) toolsEl.hidden = true;
+const mlEl = document.getElementById('cc-manage-link');
+if (mlEl) mlEl.textContent = '管理';
+const qiEl = document.getElementById('cc-quick-input');
+if (qiEl) qiEl.value = '';
 tabsWrap.querySelectorAll('.cc-tab').forEach(t => t.classList.toggle('sel', t.dataset.type === 'text'));
 document.querySelectorAll('.page').forEach(p => p.hidden = true);
 const ccPage = document.getElementById('page-custom-cards');
