@@ -9738,6 +9738,7 @@ transition-duration: .01ms !important;
           <button class="cc-tool cc-tool-danger" id="cc-clear-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>清除全部</button>
         </div>
       </div>
+      <input type="file" id="cc-direct-file" accept=".json,.txt,text/plain,application/json" style="display:none">
       <div class="card-list" id="cc-list">
         <!-- 字卡由 JS 按分类渲染 -->
       </div>
@@ -34258,6 +34259,72 @@ cards.push({ g: curG, t: line });
 });
 return { cards: cards, headingSeen: headingSeen, isJson: false };
 }
+function openCcFilePicker() {
+const f = document.getElementById('cc-direct-file');
+if (!f) return;
+try { f.value = ''; } catch (e) {}
+f.click();
+}
+function importCcRaw(raw) {
+const parsed = parseMochiBatchInput(raw);
+const items = parsed.cards || [];
+if (!items.length) { toast('没有可导入的内容'); return; }
+if (!groups[cur]) groups[cur] = [];
+let imported = 0, dup = 0, newGroups = 0;
+const usedGroups = new Set();
+const seenMap = new Map();
+const getGroup = (gname) => {
+let g = groups[cur].find(x => x[0] === gname);
+if (!g) { g = [gname, []]; groups[cur].push(g); newGroups++; }
+return g;
+};
+const pushCard = (g, card) => {
+let seen = seenMap.get(g);
+if (!seen) { try { seen = new Set(g[1]); } catch (e) { seen = new Set(); } seenMap.set(g, seen); }
+if (seen.has(card)) { dup++; return false; }
+seen.add(card);
+g[1].push(card);
+return true;
+};
+if (parsed.headingSeen) {
+(groups[cur] || []).forEach(g => {
+if (!Array.isArray(g[1])) return;
+for (let i = g[1].length - 1; i >= 0; i--) {
+const v = g[1][i];
+if (typeof v === 'string') {
+const sv = v.trim();
+if (sv.length <= 60 && /^#\s+\S/.test(sv)) g[1].splice(i, 1);
+}
+}
+});
+}
+items.forEach(it => {
+const g = getGroup(it.g || '未分组');
+if (pushCard(g, it.t)) { imported++; usedGroups.add(g[0]); }
+});
+scheduleSave();
+renderGroupsBar();
+render();
+toast('已导入 ' + imported + ' 条字卡' +
+(parsed.headingSeen ? '，自动分为 ' + usedGroups.size + ' 个分组' : '') +
+(dup ? '，自动去重 ' + dup + ' 条' : '') +
+(newGroups ? '，新建 ' + newGroups + ' 个分组' : ''));
+}
+(function bindCcDirectFile() {
+const f = document.getElementById('cc-direct-file');
+if (!f) return;
+f.addEventListener('change', () => {
+const file = f.files && f.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = () => {
+try { importCcRaw(String(reader.result || '')); } catch (e) { toast('解析失败，请检查文件内容'); }
+try { f.value = ''; } catch (e) {}
+};
+reader.onerror = () => { toast('读取文件失败'); try { f.value = ''; } catch (e) {} };
+reader.readAsText(file, 'utf-8');
+});
+})();
 const impBtn = document.getElementById('cc-import');
 if (impBtn) {
 impBtn.addEventListener('click', () => {
@@ -34340,6 +34407,8 @@ toast(msgs.join('，'));
 });
 return;
 }
+openCcFilePicker();
+return;
 if (window.openModal) {
 showImportTopOk();
 const isTextCat = cur === 'text';
