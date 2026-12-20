@@ -370,6 +370,186 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
 .simple-mini-btn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:10.5px;color:var(--text);flex:0 0 auto}
 .simple-back{font-size:11px;color:var(--muted);margin-bottom:8px;display:inline-flex;align-items:center;gap:3px}
 
+
+/* ===== 全屏页面通用（美化/信箱/日记/朋友圈/商店） ===== */
+.full-page{position:fixed;inset:0;z-index:36;display:none;flex-direction:column;background:#f3f3f5;width:100%;max-width:430px;left:0;right:0;margin:0 auto;overflow:hidden}
+.full-page.show{display:flex;animation:fadeIn .22s ease}
+.fp-head{height:54px;flex:0 0 auto;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #ececf0;z-index:3}
+.fp-back{position:absolute;left:10px;top:11px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:300;color:#1c1c1e;line-height:1}
+.fp-title{font-size:16.5px;font-weight:500;color:#1d1d1f;letter-spacing:.4px}
+.fp-sub{font-size:8px;letter-spacing:2px;color:#b5b5bd;margin-top:2px;text-align:center}
+.fp-head .fp-right{position:absolute;right:14px;top:12px;display:flex;align-items:center;gap:8px}
+.fp-body{flex:1;overflow-y:auto;padding:14px 14px 40px}
+.bf-card{background:#fff;border-radius:18px;padding:15px 15px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(30,28,45,.03)}
+.bf-title{font-size:13px;color:#3c3c43;font-weight:500;margin-bottom:10px}
+.bf-input{width:100%;border:1px solid #ececf0;background:#f7f7f9;border-radius:12px;padding:11px 13px;font-size:13px;outline:none;color:#222;margin-bottom:10px}
+.bf-input:last-child{margin-bottom:0}
+.bf-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;font-size:12.5px;color:#2a2a2e;min-height:46px}
+.bf-row + .bf-row{border-top:1px solid #f3f3f6}
+.bf-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.bf-btn{border:1px solid #e6e6eb;background:#fff;border-radius:10px;padding:8px 11px;font-size:11px;color:#333;white-space:nowrap}
+.bf-btn.dark{background:#1c1c1e;color:#fff;border-color:#1c1c1e}
+.bf-clear{border:none;background:#f1f1f4;border-radius:9px;padding:8px 9px;font-size:10.5px;color:#8b8b93;white-space:nowrap}
+.bf-avatar{width:40px;height:40px;border-radius:50%;background:#f1f1f4;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid #eee;flex:0 0 auto}
+.bf-avatar img{width:100%;height:100%;object-fit:cover}
+.bf-avatar svg{width:60%;height:60%;color:#a7a7b0}
+.bf-desc{font-size:10.5px;color:#9a9aa2;line-height:1.65;margin:-3px 0 10px}
+.bf-title .sub{font-size:9.5px;color:#9a9aa2;font-weight:400;margin-left:4px}
+.bf-textarea{width:100%;min-height:120px;border:1px solid #e9e9ee;background:#f8f8fa;border-radius:14px;padding:11px;font-size:11px;line-height:1.65;font-family:ui-monospace,Menlo,monospace;outline:none;color:#333;resize:vertical}
+.bf-actions{display:flex;gap:9px;margin-top:10px}
+.bf-actions .bf-btn{flex:1;text-align:center;padding:10px 8px;font-size:12px}
+.css-preview{background:#f6f6f8;border-radius:14px;padding:12px;margin-top:10px}
+.cv-row{display:flex;align-items:flex-start;gap:7px;margin-bottom:9px}
+.cv-row.me{flex-direction:row-reverse}
+.cv-row .c-av{width:28px;height:28px;border-radius:50%;overflow:hidden;background:#e9e9ee;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.cv-row .c-av img{width:100%;height:100%;object-fit:cover}
+.cv-row .c-av svg{width:60%;height:60%;color:#a7a7b0}
+.cv-wrap{display:flex;flex-direction:column;max-width:72%}
+.cv-row.me .cv-wrap{align-items:flex-end}
+.cv-time{font-size:9px;color:#a3a3ab;margin-top:3px}
+.icon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px;margin-top:6px}
+.icon-cell{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px;border-radius:14px;font-size:10px;color:#666}
+.icon-cell:active{background:#f5f5f7}
+.icon-cell .ic{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#3a3a40}
+.icon-cell .ic svg{width:25px;height:25px;stroke-width:1.6}
+.icon-cell .ic img{width:28px;height:28px;object-fit:cover;border-radius:7px}
+.ico-emoji{font-size:24px;line-height:1}
+.ico-img{width:26px;height:26px;object-fit:cover;border-radius:7px}
+.bf-switch{width:48px;height:28px;border-radius:999px;background:#4f7df3;position:relative;transition:background .2s;flex:0 0 auto}
+.bf-switch:after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:left .2s}
+.bf-switch.on:after{left:22px}
+.bf-switch:not(.on){background:#d8d8de}
+.bf-font-status{font-size:10.5px;color:#38a85a;margin:6px 0 0;min-height:14px}
+.mail-badge{position:absolute;top:2px;right:10px;min-width:16px;height:16px;border-radius:999px;background:#fff;border:1px solid #e3e3e8;font-size:9px;color:#333;display:flex;align-items:center;justify-content:center;padding:0 3px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.mail-badge.hide{display:none}
+
+/* 小应用改全屏页样式 */
+.simple-modal{position:fixed;inset:0;background:var(--bg);z-index:60;display:none;overflow-y:auto;padding:0}
+.simple-modal.show{display:block}
+.simple-box{width:100%;max-width:430px;min-height:100vh;background:var(--bg);border-radius:0;padding:62px 18px 40px;text-align:left;box-shadow:none;margin:0 auto;max-height:none;overflow:visible;position:relative}
+.simple-x{position:fixed;left:max(10px,calc(50% - 215px));top:10px;width:36px;height:36px;border-radius:50%;background:var(--card);color:var(--text);font-size:24px;font-weight:300;line-height:1;z-index:5;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center}
+.simple-box .big-emoji{display:none}
+.simple-box h3{font-size:16.5px;font-weight:600;text-align:center;margin:0 0 14px;padding:0 38px;color:var(--text)}
+.simple-box #simpleText{font-size:11.5px;line-height:1.7;color:var(--muted);margin:0 0 12px;text-align:left;white-space:pre-wrap}
+.simple-app{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+body.has-pagewall{background-size:cover;background-position:center;background-attachment:fixed}
+body.has-pagewall .app{background:transparent}
+body.has-pagewall .hero-card,body.has-pagewall .profile-head,body.has-pagewall .clock-card,body.has-pagewall .latest-card,body.has-pagewall .rpg-card{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.has-pagewall .view{padding-bottom:20px}
+
+
+
+/* ===== 一起听邀请弹窗 ===== */
+#overlayListen{background-size:cover;background-position:center;background-color:#232338;z-index:9000}
+#overlayListen .listen-card{width:86%;max-width:330px;margin:auto;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-radius:24px;padding:24px 20px;text-align:center;box-shadow:0 20px 50px rgba(20,20,40,.18);align-self:center}
+.listen-card .lc-avs{display:flex;justify-content:center;align-items:center;gap:-8px;margin-bottom:14px}
+.listen-card .lc-avs .avatar{width:52px;height:52px;margin:0 -5px;border:2px solid #fff}
+.listen-card .lc-title{font-size:15px;font-weight:600;color:#222}
+.listen-card .lc-song{font-size:11.5px;color:#777;margin:7px 0 18px}
+.listen-card .lc-btns{display:flex;gap:10px}
+.listen-card .lc-btns button{flex:1;padding:11px 8px;border-radius:999px;font-size:12px}
+
+
+/* ===== 个人设置全屏卡片 ===== */
+#overlaySettings{align-items:stretch;padding:0}
+#overlaySettings .set-sheet{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;padding:0 14px 40px;background:#f3f3f6;overflow-y:auto;transform:none}
+.set-head{position:sticky;top:0;z-index:5;background:rgba(243,243,246,.95);backdrop-filter:blur(12px);display:flex;align-items:center;height:56px;margin:0 -14px 10px;padding:0 14px}
+.set-back{position:static!important;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #ececf0!important;box-shadow:0 2px 8px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;font-size:23px;color:#222;line-height:1;padding:0}
+.set-title{font-size:16px;font-weight:600;margin-left:8px;color:#1d1d1f}
+.set-card{background:#fff;border-radius:18px;padding:14px 14px 6px;margin-bottom:10px;box-shadow:0 2px 9px rgba(30,30,45,.04)}
+.set-card-top{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+.set-av{width:48px;height:48px;border-radius:50%;overflow:hidden;background:#ececf0;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.set-av img{width:100%;height:100%;object-fit:cover}
+.set-av svg{width:60%;height:60%;color:#a7a7b0}
+.set-role{font-size:13.5px;font-weight:600;color:#222}
+.set-at{font-size:10.5px;color:#999;margin-top:2px}
+.set-btns{display:flex;gap:8px;margin-bottom:6px}
+.set-btns .bf-btn{flex:1;text-align:center;padding:9px 6px;border-radius:10px;font-size:11px}
+.set-line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-top:1px solid #f3f3f6;font-size:12px;color:#333}
+.set-footer{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+
+/* ===== 信箱页 ===== */
+.mail-tabs{display:flex;gap:10px;padding:14px 16px 2px;flex:0 0 auto}
+.mail-tab{flex:1;padding:11px 8px;border-radius:999px;background:#fff;border:1px solid #e9e9ee;font-size:12px;color:#8a8a92;display:flex;align-items:center;justify-content:center;gap:6px}
+.mail-tab.on{background:#1c1c1e;color:#fff;border-color:#1c1c1e}
+.mbadge{min-width:17px;height:17px;border-radius:999px;background:#fff;color:#222;font-size:9px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+.mail-tab:not(.on) .mbadge{background:#1c1c1e;color:#fff}
+.mail-list{flex:1;overflow-y:auto;padding:12px 14px 90px}
+.letter-card{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 2px 9px rgba(30,30,45,.04);position:relative;cursor:pointer}
+.letter-card.unread{box-shadow:inset 3px 0 0 #1c1c1e,0 2px 9px rgba(30,30,45,.04)}
+.letter-top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.letter-tag{display:inline-flex;padding:3px 8px;border-radius:6px;background:#1c1c1e;color:#fff;font-size:9px}
+.letter-tag.reply{background:#fff;color:#1c1c1e;border:1px dashed #9a9aa2}
+.letter-time{font-size:9.5px;color:#a3a3ab;margin-left:auto}
+.letter-title{font-size:14px;font-weight:600;color:#222;margin-bottom:6px}
+.letter-ex{font-size:11.5px;line-height:1.7;color:#7c7c85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
+.letter-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f2f2f5;padding-top:9px;font-size:10px;color:#a3a3ab}
+.letter-foot .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#b8b8c0;margin-right:4px}
+.letter-card.unread .letter-foot .dot{background:#1c1c1e}
+.mail-empty{text-align:center;color:#a3a3ab;font-size:12px;padding-top:90px;line-height:1.8}
+.mail-env{position:absolute;right:14px;top:11px;width:32px;height:32px;border-radius:50%;border:1.5px solid #2a2a2e;font-size:12px;display:flex;align-items:center;justify-content:center;color:#2a2a2e}
+
+/* ===== icity 日记页 ===== */
+.diary-head-title{font-size:16.5px;font-weight:600;color:#1d1d1f;margin-right:8px}
+.diary-bell{position:absolute;right:14px;top:11px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.diary-bell span{position:absolute;top:2px;right:1px;background:#4f8ef7;color:#fff;font-size:8px;min-width:14px;height:14px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.diary-feed{flex:1;overflow-y:auto;padding:12px 12px 76px;background:#f6f6f8}
+.diary-card{background:#fff;border-radius:4px;padding:14px;margin-bottom:10px;box-shadow:0 1px 5px rgba(30,30,45,.04)}
+.diary-top{display:flex;align-items:flex-start;gap:9px;margin-bottom:11px}
+.diary-av{width:34px;height:34px;border-radius:50%;overflow:hidden;background:#ececf0;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.diary-av img{width:100%;height:100%;object-fit:cover}
+.diary-av svg{width:62%;height:62%;color:#a7a7b0}
+.diary-who{font-size:12.5px;font-weight:600;color:#222;line-height:1.3}
+.diary-handle{font-size:10px;color:#9d9da5;margin-top:2px}
+.diary-date{font-size:9.5px;color:#9d9da5;text-align:right;line-height:1.6;margin-left:auto}
+.diary-text{font-size:12.5px;line-height:1.8;color:#333;white-space:pre-wrap;margin-bottom:12px}
+.diary-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:10px;color:#a3a3ab}
+.diary-foot button{color:#a3a3ab;font-size:16px;line-height:1;padding:0 4px}
+.diary-tabs{position:absolute;left:0;right:0;bottom:0;height:52px;background:#fff;border-top:1px solid #ececf0;display:flex;align-items:center;justify-content:space-around;z-index:4;padding-bottom:env(safe-area-inset-bottom)}
+.diary-tab{font-size:11.5px;color:#999;padding:14px 18px}
+.diary-tab.on{color:#3d7fe8;font-weight:600}
+.diary-publish,.diary-mine{flex:1;overflow-y:auto;padding:12px 12px 76px;background:#f6f6f8}
+.diary-compose-card{background:#fff;border-radius:4px;padding:14px;margin-bottom:10px}
+.diary-compose-top{font-size:11.5px;color:#555;margin-bottom:10px}
+.diary-compose-row{display:flex;gap:9px;align-items:flex-start}
+.diary-compose-row textarea{flex:1;min-height:120px;border:none;outline:none;resize:none;font-size:12.5px;line-height:1.7;background:transparent;color:#333}
+.diary-send-row{display:flex;justify-content:flex-end;margin-top:8px}
+.diary-send-btn{background:#4a90e2;color:#fff;border-radius:999px;padding:8px 22px;font-size:11.5px}
+.diary-ta-card{background:#fff;border-radius:4px;padding:14px;display:flex;align-items:center;gap:10px;cursor:pointer}
+
+/* ===== 朋友圈页 ===== */
+.moments-scroll{flex:1;overflow-y:auto;background:#f2f2f5;padding-bottom:40px}
+.moments-cover{height:170px;background:linear-gradient(135deg,#e8e1f5,#f7e6ef 55%,#e2f0f6);background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;justify-content:flex-end;padding:10px 12px}
+.moments-cover .img-tip{position:relative;right:auto;bottom:auto}
+.moments-me{display:flex;align-items:center;gap:11px;padding:12px 14px;background:#fff;border-bottom:1px solid #f0f0f3}
+.moments-me .av{width:48px;height:48px;border-radius:50%;overflow:hidden;background:#ececf0;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.moments-me .av img{width:100%;height:100%;object-fit:cover}
+.moments-me .av svg{width:60%;height:60%;color:#a7a7b0}
+.moments-me .nm{font-size:13.5px;font-weight:600;color:#222}
+.moments-me .sg{font-size:10.5px;color:#96969e;margin-top:3px}
+.moments-post{display:flex;gap:8px;padding:12px 14px;background:#fff;border-bottom:1px solid #f0f0f3}
+.moments-post textarea{flex:1;min-height:58px;border:1px solid #ececf0;background:#f7f7f9;border-radius:12px;padding:8px 10px;font-size:12px;outline:none;resize:none}
+.moments-post button{background:#1c1c1e;color:#fff;border-radius:10px;padding:0 12px;font-size:11px}
+.moment-card{background:#fff;margin:9px 12px;border-radius:16px;padding:13px}
+.moment-head{font-size:11px;color:#a0a0a8;margin-bottom:7px;display:flex;justify-content:space-between}
+.moment-text{font-size:12.5px;line-height:1.7;color:#333;margin-bottom:10px}
+.moment-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.moment-cm{font-size:10.5px;color:#8b8b93;line-height:1.65;margin-top:7px;background:#f7f7f9;border-radius:9px;padding:7px 9px}
+.moment-input-sm{flex:1;min-width:90px;border:1px solid #ececf0;background:#f7f7f9;border-radius:9px;padding:6px 8px;font-size:10.5px;outline:none;color:#333}
+
+/* ===== 商店页 ===== */
+.shop-tabs{display:flex;gap:10px;padding:14px 16px 2px;flex:0 0 auto}
+.shop-tab{flex:1;padding:12px 8px;border-radius:999px;background:#fff;border:1px solid #e9e9ee;font-size:12.5px;color:#999;font-weight:600}
+.shop-tab.on{background:#1c1c1e;color:#fff;border-color:#1c1c1e}
+.shop-body{flex:1;overflow-y:auto;padding:14px 14px 90px}
+.shop-coins{background:#fff;border-radius:16px;padding:14px;margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.shop-item{background:#fff;border-radius:16px;padding:13px 14px;margin-bottom:9px;display:flex;align-items:center;gap:11px}
+.shop-item .emo{font-size:23px}
+.shop-item .nm{font-size:12.5px;font-weight:600}
+.shop-item .ds{font-size:10px;color:#999;margin-top:2px;line-height:1.5}
+.shop-order{background:#fff;border-radius:16px;padding:13px 14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
+.shop-order .st{font-size:10px;color:#4a90e2}
+
 </style>
 </head>
 <body class="theme-cream">
@@ -408,10 +588,10 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
         <div class="polaroid-cap" id="polaroidCap">我们的第一张小拍立得</div>
       </div>
       <div class="profile-icons">
-        <button class="pbtn" onclick="openChat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9.5L6 18v-2.5H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z"/></svg><span>微信</span></button>
-        <button class="pbtn" onclick="openSimple('moments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.5c2.1.1 3.7 1.5 4.2 3.8"/></svg><span>朋友圈</span></button>
-        <button class="pbtn" onclick="openMsg()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m4 7 8 6 8-6"/></svg><span>信箱</span></button>
-        <button class="pbtn" onclick="openSimple('music')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6l9-1.5v11.3"/><circle cx="6.5" cy="17.6" r="2.3"/><circle cx="15.5" cy="16" r="2.3"/></svg><span>网易云</span></button>
+        <button class="pbtn" data-icon="chat" onclick="openChat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9.5L6 18v-2.5H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z"/></svg><span>微信</span></button>
+        <button class="pbtn" data-icon="moments" onclick="openMomentsPage()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.5c2.1.1 3.7 1.5 4.2 3.8"/></svg><span>朋友圈</span></button>
+        <button class="pbtn" data-icon="mailbox" onclick="openMail()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m4 7 8 6 8-6"/></svg><span>信箱</span><span class="mail-badge" id="mailBadge">1</span></button>
+        <button class="pbtn" data-icon="music" onclick="openSimple('music')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6l9-1.5v11.3"/><circle cx="6.5" cy="17.6" r="2.3"/><circle cx="15.5" cy="16" r="2.3"/></svg><span>网易云</span></button>
       </div>
     </div>
 
@@ -464,21 +644,21 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
         </div>
         <div class="bottom-mini">
           <div class="mini-row">
-            <button class="mini-btn" onclick="openSimple('shop')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M8.7 8V6.8a3.3 3.3 0 0 1 6.6 0V8"/><path d="M9.5 12.3c.6.7 1.5 1 2.5 1s1.9-.3 2.5-1"/></svg><span>商店</span></button>
-            <button class="mini-btn" onclick="openSimple('phone')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="3" width="11" height="18" rx="2.6"/><path d="M10.5 17.6h3"/></svg><span>TA的手机</span></button>
+            <button class="mini-btn" data-icon="shop" onclick="openShopPage()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M8.7 8V6.8a3.3 3.3 0 0 1 6.6 0V8"/><path d="M9.5 12.3c.6.7 1.5 1 2.5 1s1.9-.3 2.5-1"/></svg><span>商店</span></button>
+            <button class="mini-btn" data-icon="phone" onclick="openSimple('phone')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="3" width="11" height="18" rx="2.6"/><path d="M10.5 17.6h3"/></svg><span>TA的手机</span></button>
           </div>
           <button class="anniv" onclick="openSimple('anniv')">
-            <div class="lab">纪念日</div>
+            <div class="lab" id="annivLabel">纪念日</div>
             <div class="num" id="annivNum">0</div>
             <div class="unit">DAYS TOGETHER</div>
           </button>
         </div>
       </div>
       <div class="quick-icons">
-        <button class="qbtn" onclick="openSimple('icity')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5.5" width="15" height="14" rx="2.2"/><path d="M4.5 9h15"/><path d="M8 4v2.6M16 4v2.6"/></svg><span>icity</span></button>
-        <button class="qbtn" onclick="openSimple('company')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10.1A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.7C19.5 15.6 12 20 12 20Z"/></svg><span>陪伴</span></button>
-        <button class="qbtn" onclick="openSimple('movie')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.2"/><path d="M8 7 10 3.5M16 7 14 3.5M8 7l2 2.6M16 7l-2 2.6"/></svg><span>观影</span></button>
-        <button class="qbtn" onclick="openSimple('novel')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>小说</span></button>
+        <button class="qbtn" data-icon="icity" onclick="openDiaryPage()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5.5" width="15" height="14" rx="2.2"/><path d="M4.5 9h15"/><path d="M8 4v2.6M16 4v2.6"/></svg><span>icity</span></button>
+        <button class="qbtn" data-icon="company" onclick="openSimple('company')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10.1A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.7C19.5 15.6 12 20 12 20Z"/></svg><span>陪伴</span></button>
+        <button class="qbtn" data-icon="movie" onclick="openSimple('movie')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.2"/><path d="M8 7 10 3.5M16 7 14 3.5M8 7l2 2.6M16 7l-2 2.6"/></svg><span>观影</span></button>
+        <button class="qbtn" data-icon="novel" onclick="openSimple('novel')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>小说</span></button>
       </div>
     </div>
 
@@ -497,35 +677,35 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
   </section>
 
   <nav class="bottom-nav">
-    <button class="nav-item" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>设置</span></button>
-    <button class="nav-item" onclick="openBeautify()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1.3 0 2-.8 2-1.8 0-.9-.6-1.5-.6-2.3 0-.8.7-1.4 1.6-1.4H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5Z"/><circle cx="7.6" cy="11" r="1"/><circle cx="10" cy="7.3" r="1"/><circle cx="14.5" cy="7.3" r="1"/><circle cx="17" cy="11" r="1"/></svg><span>美化</span></button>
-    <button class="nav-item" onclick="openLibrary()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5.2 8.5 4.7 5 4.7v13.6c3.5 0 5.5.5 7 1.8 1.5-1.3 3.5-1.8 7-1.8V4.7c-3.5 0-5.5.5-7 1.8Z"/><path d="M12 6.5v13.6"/></svg><span>字卡库</span></button>
+    <button class="nav-item" data-icon="settings" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>设置</span></button>
+    <button class="nav-item" data-icon="beautify" onclick="openBeautify()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1.3 0 2-.8 2-1.8 0-.9-.6-1.5-.6-2.3 0-.8.7-1.4 1.6-1.4H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5Z"/><circle cx="7.6" cy="11" r="1"/><circle cx="10" cy="7.3" r="1"/><circle cx="14.5" cy="7.3" r="1"/><circle cx="17" cy="11" r="1"/></svg><span>美化</span></button>
+    <button class="nav-item" data-icon="library" onclick="openLibrary()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5.2 8.5 4.7 5 4.7v13.6c3.5 0 5.5.5 7 1.8 1.5-1.3 3.5-1.8 7-1.8V4.7c-3.5 0-5.5.5-7 1.8Z"/><path d="M12 6.5v13.6"/></svg><span>字卡库</span></button>
   </nav>
 </div>
 
-<!-- ===== 弹层：设置 ===== -->
+<!-- ===== 弹层：个人设置（全屏卡片） ===== -->
 <div class="overlay" id="overlaySettings">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <div class="sheet-head"><div class="sheet-title">设置</div><button class="sheet-close" onclick="closeOverlay('overlaySettings')">×</button></div>
-    <p class="sheet-desc">这里只属于你，改完自动保存在本机，不会上传。</p>
-    <div class="field"><label>我的名字</label><input class="inp" id="setMyName" placeholder="宝宝"></div>
-    <div class="field"><label>TA 的名字</label><input class="inp" id="setTaName" placeholder="星回"></div>
-    <div class="field"><label>所在城市</label><input class="inp" id="setCity" placeholder="临空市"></div>
-    <div class="field"><label>TA 的签名（第一行）</label><input class="inp" id="setBio1" placeholder="今天的风很轻，想和你一起慢慢走。"></div>
-    <div class="field"><label>TA 的签名（第二行）</label><input class="inp" id="setBio2" placeholder="你在的时候，连星星都安静了一点。"></div>
-    <div class="field"><label>拍立得下的小字</label><input class="inp" id="setPolaroid" placeholder="我们的第一张小拍立得"></div>
-    <div class="field"><label>纪念日开始日期（留空则显示 0 天）</label><input class="inp" id="setAnniv" type="date"></div>
-    <div class="field"><label>头像与封面（也可以直接点页面上的图片换）</label>
-      <div class="upload-row">
-        <label class="upload-box">我的头像<input type="file" accept="image/*" onchange="uploadImg(event,'myAvatar')"></label>
-        <label class="upload-box">TA头像<input type="file" accept="image/*" onchange="uploadImg(event,'taAvatar')"></label>
-        <label class="upload-box">封面<input type="file" accept="image/*" onchange="uploadImg(event,'cover')"></label>
-      </div>
+  <div class="sheet set-sheet">
+    <div class="set-head"><button class="sheet-close set-back" onclick="closeOverlay('overlaySettings')">‹</button><div class="set-title">个人设置</div></div>
+    <div class="set-card">
+      <div class="set-card-top"><div class="set-av" id="setMeAv"></div><div><div class="set-role">本人</div><div class="set-at" id="setMeAt">@宝宝</div></div></div>
+      <div class="set-btns"><button class="bf-btn" onclick="pickImage('myAvatar')">头像与全局同步</button><button class="bf-btn" onclick="pickImage('pageWall')">修改背景</button></div>
+      <div class="set-line"><span>昵称</span><input class="bf-input" id="setMyName" placeholder="宝宝" style="width:150px;margin:0;text-align:right"></div>
+      <div class="set-line"><span>关于我</span><input class="bf-input" id="setMomentsBio" placeholder="记录生活的点滴" style="width:175px;margin:0;text-align:right"></div>
     </div>
-    <button class="btn light" style="margin-bottom:8px" onclick="clearAllImages()">清除自定义图片</button>
-    <button class="btn" onclick="saveSettings()">保存设置</button>
-    <button class="btn light" style="margin-top:8px" onclick="resetAll()">恢复默认</button>
+    <div class="set-card">
+      <div class="set-card-top"><div class="set-av" id="setTaAv"></div><div><div class="set-role">联系人</div><div class="set-at" id="setTaAt">@星回</div></div></div>
+      <div class="set-btns"><button class="bf-btn" onclick="pickImage('taAvatar')">头像与全局同步</button><button class="bf-btn" onclick="pickImage('cover')">修改背景</button></div>
+      <div class="set-line"><span>昵称</span><input class="bf-input" id="setTaName" placeholder="星回" style="width:150px;margin:0;text-align:right"></div>
+      <div class="set-line"><span>关于TA</span><input class="bf-input" id="setBio1" placeholder="今天的风很轻，想和你一起慢慢走。" style="width:195px;margin:0;text-align:right;font-size:11px"></div>
+      <div class="set-line"><span>关于TA · 第二行</span><input class="bf-input" id="setBio2" placeholder="你在的时候，连星星都安静了一点。" style="width:195px;margin:0;text-align:right;font-size:11px"></div>
+    </div>
+    <div class="set-card">
+      <div class="set-line"><span>所在城市</span><input class="bf-input" id="setCity" placeholder="临空市" style="width:150px;margin:0;text-align:right"></div>
+      <div class="set-line"><span>拍立得下的小字</span><input class="bf-input" id="setPolaroid" placeholder="我们的第一张小拍立得" style="width:180px;margin:0;text-align:right;font-size:11.5px"></div>
+      <div class="set-line"><span>纪念日开始日期</span><input class="bf-input" id="setAnniv" type="date" style="width:135px;margin:0;text-align:right;font-size:11px"></div>
+    </div>
+    <div class="set-footer"><button class="btn accent" onclick="saveSettings()">保存设置</button><button class="btn light" onclick="resetAll()">恢复默认</button></div>
   </div>
 </div>
 
@@ -603,6 +783,140 @@ textarea.inp{resize:none;min-height:78px;line-height:1.6}
 </div>
 <input type="file" id="imgPicker" accept="image/*" style="display:none" onchange="onPickImage(event)">
 
+
+
+
+<!-- ===== 全屏：信箱 ===== -->
+<div class="full-page" id="pageMail">
+  <div class="fp-head"><button class="fp-back" onclick="closeMail()">‹</button><div style="text-align:center"><div class="fp-title">信箱</div><div class="fp-sub">LETTERS &amp; CORRESPONDENCE</div></div><button class="mail-env" onclick="openLetterCompose()">信</button></div>
+  <div class="mail-tabs"><button class="mail-tab" id="mailTabOut" onclick="setMailTab('out')">寄出的信</button><button class="mail-tab on" id="mailTabIn" onclick="setMailTab('in')">收到的信 <span class="mbadge" id="mailUnread">1</span></button></div>
+  <div class="mail-list" id="mailList"></div>
+  <button class="q-fab" onclick="openLetterCompose()" aria-label="写信">✎</button>
+</div>
+
+<!-- ===== 全屏：icity 日记 ===== -->
+<div class="full-page" id="pageDiary">
+  <div class="fp-head"><button class="fp-back" onclick="closeDiaryPage()">‹</button><span class="diary-head-title">icity·我的日记</span><button class="diary-bell" onclick="diaryStatsToast()">🔔<span id="diaryBellCount">3</span></button></div>
+  <div class="diary-feed" id="diaryFeed"></div>
+  <div class="diary-publish" id="diaryPublish" style="display:none">
+    <div class="diary-compose-card">
+      <div class="diary-compose-top">写日记</div>
+      <div class="diary-compose-row"><div class="diary-av" id="diaryPostAvatar"></div><textarea id="diaryPostInput" placeholder="写点什么吧…"></textarea></div>
+      <div class="diary-send-row"><button class="diary-send-btn" onclick="publishDiary()">发送</button></div>
+    </div>
+    <div class="diary-ta-card" onclick="closeDiaryPage();go('profile')"><div class="diary-av" id="diaryTaAvatar"></div><div><div class="diary-who" id="diaryTaName">哥哥</div><div class="diary-handle">查看 TA 的主页 →</div></div></div>
+  </div>
+  <div class="diary-mine" id="diaryMine" style="display:none"></div>
+  <div class="diary-tabs"><button class="diary-tab on" id="diaryTabFeed" onclick="setDiaryTab('feed')">日记</button><button class="diary-tab" id="diaryTabPost" onclick="setDiaryTab('post')">发布</button><button class="diary-tab" id="diaryTabMine" onclick="setDiaryTab('mine')">我的</button></div>
+</div>
+
+<!-- ===== 全屏：朋友圈 ===== -->
+<div class="full-page" id="pageMoments">
+  <div class="fp-head"><button class="fp-back" onclick="closeMomentsPage()">‹</button><span class="fp-title">朋友圈</span></div>
+  <div class="moments-scroll" id="momentsScroll">
+    <div class="moments-cover img-edit" id="momentsCover" onclick="pickImage('momentsCover')"><span class="img-tip">📷 换背景</span></div>
+    <div class="moments-me"><div class="av" id="momentsAvatar"></div><div><div class="nm" id="momentsName">我</div><div class="sg" id="momentsSig">记录生活的点滴</div></div></div>
+    <div class="moments-post"><textarea id="pmInput" placeholder="分享这一刻…"></textarea><button onclick="postMomentPage()">发表</button></div>
+    <div id="momentsFeed"></div>
+  </div>
+</div>
+
+<!-- ===== 全屏：商店 ===== -->
+<div class="full-page" id="pageShop">
+  <div class="fp-head"><button class="fp-back" onclick="closeShopPage()">‹</button><div style="text-align:center"><div class="fp-title">商店</div><div class="fp-sub">CURIOS &amp; GOODS</div></div></div>
+  <div class="shop-tabs"><button class="shop-tab on" id="shopTabBuy" onclick="setShopTab('buy')">购物</button><button class="shop-tab" id="shopTabOrders" onclick="setShopTab('orders')">订单</button></div>
+  <div class="shop-body" id="shopBody"></div>
+  <button class="q-fab" onclick="openShopAdd()" aria-label="添加心愿">＋</button>
+</div>
+
+
+<!-- ===== 一起听邀请弹窗 ===== -->
+<div class="overlay" id="overlayListen" onclick="if(event.target===this)closeOverlay('overlayListen')">
+  <div class="listen-card">
+    <div class="lc-avs"><div class="avatar" id="listenAvA"></div><div class="avatar" id="listenAvB"></div></div>
+    <div class="lc-title" id="listenTitle">TA 邀请你一起听</div>
+    <div class="lc-song" id="listenSong">《星星落下的声音》</div>
+    <div class="lc-btns"><button class="btn" onclick="closeOverlay('overlayListen');toast('已经拒绝啦')">下次吧</button><button class="btn accent" onclick="acceptListenInvite()">接受邀请 ♪</button></div>
+  </div>
+</div>
+
+<!-- ===== 全屏：个性化美化 ===== -->
+<div class="full-page" id="pageBeautify">
+  <div class="fp-head"><button class="fp-back" onclick="closeBeautify()">‹</button><span class="fp-title">个性化美化</span></div>
+  <div class="fp-body">
+    <div class="bf-card">
+      <div class="bf-title">更改个性签名</div>
+      <input class="bf-input" id="bfMyBio" placeholder="你在左边" oninput="setSettingLive('myBio',this.value)">
+      <div class="bf-title" style="margin-top:4px">更改朋友圈签名</div>
+      <input class="bf-input" id="bfMomentsBio" placeholder="记录生活的点滴" oninput="setSettingLive('momentsBio',this.value)">
+    </div>
+
+    <div class="bf-card">
+      <div class="bf-title">我的资料</div>
+      <div class="bf-row"><span>我的头像</span><div class="bf-right"><div class="bf-avatar" id="bfMyAvatar"></div><button class="bf-btn" onclick="pickImage('myAvatar')">点击选择图片</button></div></div>
+      <div class="bf-row"><span>我的名字</span><input class="bf-input" id="bfMyName" style="width:118px;margin:0;text-align:center;padding:8px 10px" oninput="setSettingLive('myName',this.value)"></div>
+    </div>
+
+    <div class="bf-card">
+      <div class="bf-title">更改背景（不缩放）</div>
+      <div class="bf-row"><span>主页壁纸</span><div class="bf-right"><button class="bf-btn" onclick="pickImage('pageWall')">点击选择图片</button><button class="bf-clear" onclick="clearSettingImage('pageWall')">清除</button></div></div>
+      <div class="bf-row"><span>朋友圈背景</span><div class="bf-right"><button class="bf-btn" onclick="pickImage('momentsCover')">点击选择图片</button><button class="bf-clear" onclick="clearSettingImage('momentsCover')">清除</button></div></div>
+      <div class="bf-row"><span>来电背景图</span><div class="bf-right"><button class="bf-btn" onclick="pickImage('callBg')">点击选择图片</button><button class="bf-clear" onclick="clearSettingImage('callBg')">清除</button></div></div>
+      <div class="bf-row"><span>通话mini背景图</span><div class="bf-right"><button class="bf-btn" onclick="pickImage('callMiniBg')">点击选择图片</button><button class="bf-clear" onclick="clearSettingImage('callMiniBg')">清除</button></div></div>
+      <div class="bf-row"><span>一起听邀请弹窗背景</span><div class="bf-right"><button class="bf-btn" onclick="pickImage('listenBg')">点击选择图片</button><button class="bf-clear" onclick="clearSettingImage('listenBg')">清除</button></div></div>
+    </div>
+
+    <div class="bf-card">
+      <div class="bf-title">主界面头像位置</div>
+      <div class="bf-row"><div><div style="font-size:12.5px">交换双方头像位置</div><div class="bf-desc" style="margin:3px 0 0">开启后首页双人头像、聊天预览的左右头像互换，关闭后恢复。</div></div><button class="bf-switch" id="bfSwap" onclick="toggleSwapAvatars()"></button></div>
+    </div>
+
+    <div class="bf-card">
+      <div class="bf-title">应用图标更换</div>
+      <div class="bf-desc">点击下方任一应用图标，可输入 Emoji 或上传图片替换首页图标，点“保存”后持久化保存（仅本机）。</div>
+      <div class="icon-grid" id="bfIconGrid"></div>
+    </div>
+
+    <div class="bf-card">
+      <div class="bf-title">气泡美化 &amp; CSS <span class="sub">输入时即时预览</span></div>
+      <div class="bf-desc">粘贴气泡 CSS 代码，点「应用 CSS」后应用到全部聊天。支持 .message / .message-sent / .message-received 等选择器。</div>
+      <textarea class="bf-textarea" id="bfCss" spellcheck="false" placeholder="/* 我的消息气泡 */&#10;.message-sent {&#10;  background: linear-gradient(175deg, #FFEBF3 0%, #FFFFFF 100%) !important;&#10;  border-radius: 18px 18px 4px 18px !important;&#10;  color: #333333 !important;&#10;}"></textarea>
+      <div class="css-preview" id="cssPreview">
+        <div class="cv-row"><div class="c-av" id="cvAvTa"></div><div class="cv-wrap"><div class="c-bubble message message-received">美化气泡预览</div><div class="cv-time">00:01</div></div></div>
+        <div class="cv-row me"><div class="c-av" id="cvAvMe"></div><div class="cv-wrap"><div class="c-bubble message message-sent">美化气泡预览</div><div class="cv-time">00:02</div></div></div>
+      </div>
+      <div class="bf-actions"><button class="bf-btn dark" onclick="applyCustomCss()">应用 CSS</button><button class="bf-btn" onclick="clearCustomCss()">清除</button></div>
+    </div>
+
+    <div class="bf-card">
+      <div class="bf-title">聊天字体</div>
+      <div class="bf-desc">填入字体文件链接（.ttf / .otf / .woff / .woff2），点“应用字体”后全站文字都会换成该字体，可与气泡美化 CSS 叠加。</div>
+      <input class="bf-input" id="bfFontUrl" placeholder="https://…/font.ttf">
+      <div class="bf-font-status" id="bfFontStatus"></div>
+      <div class="bf-actions"><button class="bf-btn dark" onclick="applyChatFont()">应用字体</button><button class="bf-btn" onclick="resetChatFont()">恢复默认</button></div>
+    </div>
+
+    <div class="bf-card">
+      <div class="bf-title">纪念日设置</div>
+      <div class="bf-row"><span>纪念日标题</span><input class="bf-input" id="bfAnnivTitle" style="width:118px;margin:0;text-align:center;padding:8px 10px" oninput="setSettingLive('annivTitle',this.value)"></div>
+      <div class="bf-row"><span>起始日期</span><input class="bf-input" id="bfAnnivDate" type="date" style="width:132px;margin:0;padding:8px 9px;font-size:11px" onchange="setSettingLive('anniv',this.value)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 图标更换弹层 ===== -->
+<div class="overlay" id="overlayIconEdit">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><div class="sheet-title" id="iconEditTitle">更换图标</div><button class="sheet-close" onclick="closeOverlay('overlayIconEdit')">×</button></div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <div class="bf-avatar" id="iconEditPreview" style="width:50px;height:50px"></div>
+      <div style="flex:1"><div class="field" style="margin-bottom:6px"><input class="inp" id="iconEditEmoji" placeholder="输入一个 Emoji，比如 🌙" maxlength="8" oninput="iconEditEmojiInput(this.value)"></div>
+      <label class="btn light file-btn" style="display:inline-flex">上传图片<input type="file" accept="image/*" onchange="iconEditUpload(event)"></label></div>
+    </div>
+    <div class="btn-row"><button class="btn light" onclick="resetIconEdit()">恢复默认</button><button class="btn accent" onclick="saveIconEdit()">保存</button></div>
+  </div>
+</div>
 
 <!-- ===== 聊天页（iMessage风） ===== -->
 <div class="chat-page" id="pageChat">
@@ -704,18 +1018,41 @@ function defaultState(){
       bio2:"你在的时候，连星星都安静了一点。",
       bio:"", polaroid:"我们的第一张小拍立得", caption:"你在左边 我紧靠右",
       anniv:"", myAvatar:"", taAvatar:"", cover:"", profileCover:"", homeCover:"", polaroidPhoto:"", theme:"cream",
-      phoneNote:"今天也在想你，记得好好吃饭。", musicCurrent:""
+      phoneNote:"今天也在想你，记得好好吃饭。", musicCurrent:"",
+      myBio:"你在左边", momentsBio:"记录生活的点滴",
+      pageWall:"", momentsCover:"", callBg:"", callMiniBg:"", listenBg:"",
+      swapAvatars:false, iconOverrides:{}, customCss:".message-sent{\n  background: linear-gradient(175deg, #FFEBF3 0%, #FFFFFF 100%) !important;\n  border-radius: 20px 20px 6px 20px !important;\n  color: #3a2a30 !important;\n  border: 1px solid rgba(255,255,255,.85) !important;\n}\n.message-received{\n  background: #FFFFFF !important;\n  border-radius: 20px 20px 20px 6px !important;\n  color: #333333 !important;\n}", chatFontUrl:"", annivTitle:"纪念日"
     },
     hidden:[],   // 删除的内置字卡索引
     custom:[],   // 新增字卡
     favs:[],     // 收藏的字卡 id（字符串）
     history:[],  // 传讯记录 {dir:'in'|'out', text, ts}
     lastCardId:null,
-    diaries:[], companyLog:[], watchlist:[], bag:{}, coins:520,
+    diaries:[], letters:[], orders:[], companyLog:[], watchlist:[], bag:{}, coins:520,
     momentsLikes:[], moments:[], moviePick:"", momentComments:{}
   };
 }
 let S = loadState();
+function seedPagesState(){
+  if(!S.letters.length){
+    S.letters=[
+      {id:"l1",dir:"in",title:"哥哥寄给亦",body:"我觉得我比你手机好看，为什么不看我（委屈）。和你有关的事，都很重要。看心情，别害怕，我陪你。不开心的事也都可以跟我说。",time:"12.20 16:15",read:false},
+      {id:"l2",dir:"out",title:"亦寄给哥哥",body:"今天也很想你。等你有空了，记得来找我聊天，我有一点点想听你说话。",time:"12.20 15:42",read:true},
+      {id:"l3",dir:"in",title:"哥哥回复了亦",body:"爱你，也很想念你！我要去你身边。刚才不是我要发的！宝宝是哥哥的，不许乱想。",time:"12.20 15:50",read:true}
+    ];
+    saveState();
+  }
+  if(!S.diaries.length){
+    const now=new Date(); const md=(now.getMonth()+1)+"月"+now.getDate()+"日";
+    S.diaries=[
+      {id:"d1",author:"哥哥",handle:"@哥哥",text:"累了吧？靠着我休息一会儿。没有我想说的，但有我在呢。",date:md,time:"13:34",avatar:"ta"},
+      {id:"d2",author:"我",handle:"@我",text:"今天也有好好吃饭，只是有点想哥哥了。",date:md,time:"12:20",avatar:"me"},
+      {id:"d3",author:"哥哥",handle:"@哥哥",text:"“宝宝，不必走太匆忙，我正跟在你身后。还没有欣赏够你的小模样。”这个家……有了你才叫家。",date:md,time:"09:05",avatar:"ta"}
+    ];
+    saveState();
+  }
+}
+seedPagesState();
 function loadState(){
   try{
     const raw = localStorage.getItem(LS_KEY);
@@ -727,6 +1064,9 @@ function loadState(){
     if(!out.bag || typeof out.bag!=="object") out.bag={};
     if(typeof out.coins!=="number") out.coins=520;
     if(!out.momentComments || typeof out.momentComments!=="object") out.momentComments={};
+    if(!out.settings.iconOverrides || typeof out.settings.iconOverrides!=="object") out.settings.iconOverrides={};
+    if(!Array.isArray(out.letters)) out.letters=[];
+    if(!Array.isArray(out.orders)) out.orders=[];
     return out;
   }catch(e){ return defaultState(); }
 }
@@ -775,19 +1115,28 @@ function renderProfileCommon(){
   $("homeCover").setAttribute("style",styleOf(st.homeCover||st.cover));
   $("profileCover").setAttribute("style",styleOf(st.profileCover||st.cover));
   $("polaroidImg").setAttribute("style",styleOf(st.polaroidPhoto||st.cover));
-  setAvatar($("homeAvatarMe"), st.myAvatar);
-  setAvatar($("homeAvatarTa"), st.taAvatar);
-  setAvatar($("smallMe"), st.myAvatar);
-  setAvatar($("smallTa"), st.taAvatar);
   setAvatar($("profileAvatar"), st.taAvatar);
   $("homeCaption").textContent = st.caption || "你在左边 我紧靠右";
   $("profileName").textContent = st.taName || "星回";
-  $("profileBio").textContent = st.bio1 || "";
+  $("profileBio").textContent = st.myBio || st.bio1 || "";
   $("profileBio2").textContent = st.bio2 || "";
   $("profileCity").textContent = st.city || "临空市";
   $("clockName").textContent = st.taName || "星回";
   $("polaroidCap").textContent = st.polaroid || "我们的第一张小拍立得";
-  document.body.className = "theme-" + (st.theme||"cream");
+  if($("annivLabel")) $("annivLabel").textContent = st.annivTitle || "纪念日";
+  ["cream","pink","blue","mint","dark"].forEach(t=>document.body.classList.remove("theme-"+t));
+  document.body.classList.add("theme-"+(st.theme||"cream"));
+  if(st.pageWall){
+    document.body.style.backgroundImage='url("'+st.pageWall.replace(/"/g,'%22')+'")';
+    document.body.style.backgroundSize="cover"; document.body.style.backgroundPosition="center"; document.body.style.backgroundAttachment="fixed";
+    document.body.classList.add("has-pagewall");
+  } else {
+    document.body.style.backgroundImage=""; document.body.classList.remove("has-pagewall");
+  }
+  const leftAv=st.swapAvatars?st.taAvatar:st.myAvatar, rightAv=st.swapAvatars?st.myAvatar:st.taAvatar;
+  setAvatar($("homeAvatarMe"), leftAv); setAvatar($("homeAvatarTa"), rightAv);
+  setAvatar($("smallMe"), leftAv); setAvatar($("smallTa"), rightAv);
+  renderCallBg(); applyIconOverrides();
   document.querySelectorAll(".swatch").forEach(el=>el.classList.toggle("on", el.dataset.theme===(st.theme||"cream")));
 }
 function updateRpg(){
@@ -834,11 +1183,20 @@ function renderProfileClock(){ updateClock(); }
 /* ===== 设置 / 美化 ===== */
 function openOverlay(id){ $(id).classList.add("show"); document.body.classList.add("no-scroll"); }
 function closeOverlay(id){ $(id).classList.remove("show"); document.body.classList.remove("no-scroll"); }
+function renderSettingsSummary(){
+  const s=S.settings;
+  if(!$("setMeAv")) return;
+  $("setMeAv").innerHTML = s.myAvatar ? '<img src="'+esc(s.myAvatar)+'" alt="">' : avatarSvg();
+  $("setTaAv").innerHTML = s.taAvatar ? '<img src="'+esc(s.taAvatar)+'" alt="">' : avatarSvg();
+  $("setMeAt").textContent = "@"+(s.myName||"宝宝");
+  $("setTaAt").textContent = "@"+(s.taName||"星回");
+}
 function openSettings(){
   const s=S.settings;
   $("setMyName").value=s.myName||""; $("setTaName").value=s.taName||""; $("setCity").value=s.city||"";
   $("setBio1").value=s.bio1||""; $("setBio2").value=s.bio2||""; $("setPolaroid").value=s.polaroid||"";
-  $("setAnniv").value=s.anniv||"";
+  $("setMomentsBio").value=s.momentsBio||""; $("setAnniv").value=s.anniv||"";
+  renderSettingsSummary();
   openOverlay("overlaySettings");
 }
 function saveSettings(){
@@ -848,13 +1206,19 @@ function saveSettings(){
   s.city=$("setCity").value.trim()||"临空市";
   s.bio1=$("setBio1").value.trim(); s.bio2=$("setBio2").value.trim();
   s.polaroid=$("setPolaroid").value.trim()||"我们的第一张小拍立得";
-  s.anniv=$("setAnniv").value; s.caption=$("setCaption").value.trim()||"你在左边 我紧靠右";
-  saveState(); renderAll(); closeOverlay("overlaySettings"); toast("设置已保存 ✨");
+  s.momentsBio=$("setMomentsBio").value.trim();
+  s.anniv=$("setAnniv").value; if($("setCaption")) s.caption=$("setCaption").value.trim()||"你在左边 我紧靠右";
+  saveState(); renderAll(); renderBeautifyPage(); closeOverlay("overlaySettings"); toast("设置已保存 ✨");
 }
 function openBeautify(){
-  $("setCaption").value=S.settings.caption||"你在左边 我紧靠右";
-  document.querySelectorAll(".swatch").forEach(el=>el.classList.toggle("on", el.dataset.theme===(S.settings.theme||"cream")));
-  openOverlay("overlayBeautify");
+  renderBeautifyPage();
+  $("pageBeautify").classList.add("show"); document.body.classList.add("no-scroll");
+}
+function closeBeautify(){
+  $("pageBeautify").classList.remove("show"); document.body.classList.remove("no-scroll");
+  const pv=$("previewCss"); if(pv) pv.textContent="";
+  applyUserCssStyle(S.settings.customCss||"");
+  renderProfileCommon();
 }
 function setTheme(t){
   S.settings.theme=t; saveState();
@@ -869,7 +1233,7 @@ function uploadImg(ev,key){
   const f=ev.target.files&&ev.target.files[0]; if(!f) return;
   if(f.size>5*1024*1024){ toast("图片太大啦，换一张小一点的"); ev.target.value=""; return; }
   const r=new FileReader();
-  r.onload=()=>{ if(key==="cover"){ S.settings.profileCover=""; S.settings.homeCover=""; S.settings.polaroidPhoto=""; } S.settings[key]=r.result; saveState(); renderProfileCommon(); renderChatAll(); toast("图片已换好"); };
+  r.onload=()=>{ if(key==="cover"){ S.settings.profileCover=""; S.settings.homeCover=""; S.settings.polaroidPhoto=""; } S.settings[key]=r.result; saveState(); renderProfileCommon(); renderChatAll(); renderBeautifyPage(); toast("图片已换好"); };
   r.readAsDataURL(f); ev.target.value="";
 }
 let _imgPickKey="cover";
@@ -880,13 +1244,167 @@ function onPickImage(ev){
   const f=ev.target.files&&ev.target.files[0]; if(!f) return;
   if(f.size>5*1024*1024){ toast("图片太大啦，换一张小一点的"); ev.target.value=""; return; }
   const r=new FileReader();
-  r.onload=()=>{ S.settings[_imgPickKey]=r.result; saveState(); renderProfileCommon(); renderChatAll(); toast(_imgPickKey==="polaroidPhoto"?"拍立得照片换好啦":_imgPickKey==="myAvatar"?"我的头像换好啦":_imgPickKey==="taAvatar"?"TA的头像换好啦":"封面换好啦 ✨"); };
+  r.onload=()=>{
+    S.settings[_imgPickKey]=r.result;
+    if(_imgPickKey==="pageWall"){ S.settings.profileCover=r.result; S.settings.homeCover=r.result; }
+    saveState(); renderProfileCommon(); renderChatAll(); renderBeautifyPage(); refreshDynamicPages(); renderSettingsSummary();
+    const msg={polaroidPhoto:"拍立得照片换好啦",myAvatar:"我的头像换好啦",taAvatar:"TA的头像换好啦",pageWall:"主页壁纸换好啦 ✨",momentsCover:"朋友圈背景换好啦",callBg:"来电背景换好啦",callMiniBg:"通话迷你背景换好啦",listenBg:"一起听背景换好啦"};
+    toast(msg[_imgPickKey]||"封面换好啦 ✨");
+  };
   r.readAsDataURL(f); ev.target.value="";
 }
 function clearAllImages(){
   const st=S.settings;
   ["myAvatar","taAvatar","cover","profileCover","homeCover","polaroidPhoto","chatWallpaper"].forEach(k=>st[k]="");
   saveState(); renderProfileCommon(); renderChatAll(); toast("自定义图片已清除");
+}
+
+/* ===== 个性化美化（全屏页） ===== */
+const ICON_LIST=[["chat","聊天"],["moments","朋友圈"],["icity","icity"],["shop","商店"],["music","音乐"],["phone","TA的手机"],["movie","观影"],["mailbox","信箱"],["novel","小说"],["company","陪伴"],["settings","设置"],["beautify","美化"],["library","字卡"]];
+function escAttr(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+function renderBeautifyPage(){
+  const st=S.settings; if(!$("pageBeautify")) return;
+  if($("bfMyBio")) $("bfMyBio").value=st.myBio||"";
+  if($("bfMomentsBio")) $("bfMomentsBio").value=st.momentsBio||"";
+  if($("bfMyName")) $("bfMyName").value=st.myName||"";
+  if($("bfAnnivTitle")) $("bfAnnivTitle").value=st.annivTitle||"纪念日";
+  if($("bfAnnivDate")) $("bfAnnivDate").value=st.anniv||"";
+  if($("bfCss")) $("bfCss").value=st.customCss||"";
+  if($("bfFontUrl")) $("bfFontUrl").value=st.chatFontUrl||"";
+  if($("bfFontStatus")) $("bfFontStatus").textContent=st.chatFontUrl?"字体已生效，全站文字已更换":"";
+  if($("bfSwap")) $("bfSwap").classList.toggle("on", !!st.swapAvatars);
+  if($("bfMyAvatar")) setAvatar($("bfMyAvatar"), st.myAvatar);
+  if($("cvAvTa")) setAvatar($("cvAvTa"), st.taAvatar);
+  if($("cvAvMe")) setAvatar($("cvAvMe"), st.myAvatar);
+  renderIconGrid();
+}
+function iconMediaHtml(ov){
+  if(!ov) return "";
+  return ov.type==="image" ? '<img src="'+esc(ov.value)+'" alt="">' : '<span class="ico-emoji">'+esc(ov.value)+'</span>';
+}
+function defaultIconSvg(key){
+  const btn=document.querySelector('[data-icon="'+key+'"]'); if(!btn) return "";
+  if(!btn.dataset.origHtml) btn.dataset.origHtml=btn.innerHTML;
+  const tmp=document.createElement("div"); tmp.innerHTML=btn.dataset.origHtml;
+  const svg=tmp.querySelector("svg"); return svg?svg.outerHTML:"";
+}
+function applyIconOverrides(){
+  document.querySelectorAll("[data-icon]").forEach(btn=>{
+    if(!btn.dataset.origHtml) btn.dataset.origHtml=btn.innerHTML;
+    const label=(()=>{ const d=document.createElement("div"); d.innerHTML=btn.dataset.origHtml; const sp=d.querySelector("span"); return sp?sp.outerHTML:""; })();
+    const ov=(S.settings.iconOverrides||{})[btn.dataset.icon];
+    if(ov && ov.value){
+      btn.innerHTML=(ov.type==="image"?'<img class="ico-img" src="'+esc(ov.value)+'" alt="">':'<span class="ico-emoji">'+esc(ov.value)+'</span>')+label;
+    } else btn.innerHTML=btn.dataset.origHtml;
+  });
+}
+function renderIconGrid(){
+  const grid=$("bfIconGrid"); if(!grid) return;
+  grid.innerHTML=ICON_LIST.map(([key,label])=>{
+    const ov=(S.settings.iconOverrides||{})[key];
+    return '<button class="icon-cell" onclick="openIconEditor(\''+key+'\')"><span class="ic">'+(ov&&ov.value?iconMediaHtml(ov):defaultIconSvg(key))+'</span><span>'+label+'</span></button>';
+  }).join("");
+}
+let iconEditKey=null, iconEditVal="", iconEditType="emoji";
+function openIconEditor(key){
+  iconEditKey=key; const label=(ICON_LIST.find(x=>x[0]===key)||[key,key])[1];
+  $("iconEditTitle").textContent="更换「"+label+"」图标";
+  const ov=(S.settings.iconOverrides||{})[key]||null;
+  iconEditVal=ov?ov.value:""; iconEditType=ov?ov.type:"emoji";
+  $("iconEditEmoji").value=ov&&ov.type==="emoji"?ov.value:"";
+  updateIconEditPreview();
+  openOverlay("overlayIconEdit");
+}
+function updateIconEditPreview(){
+  const p=$("iconEditPreview"); if(!p) return;
+  if(iconEditVal) p.innerHTML=iconEditType==="image"?'<img src="'+esc(iconEditVal)+'" alt="">':'<span style="font-size:26px">'+esc(iconEditVal)+'</span>';
+  else p.innerHTML=defaultIconSvg(iconEditKey);
+}
+function iconEditEmojiInput(v){
+  const t=v.trim(); iconEditVal=t; iconEditType="emoji"; updateIconEditPreview();
+}
+function iconEditUpload(ev){
+  const f=ev.target.files&&ev.target.files[0]; if(!f) return;
+  if(f.size>3*1024*1024){ toast("图片太大啦"); ev.target.value=""; return; }
+  const r=new FileReader(); r.onload=()=>{ iconEditVal=r.result; iconEditType="image"; $("iconEditEmoji").value=""; updateIconEditPreview(); }; r.readAsDataURL(f); ev.target.value="";
+}
+function saveIconEdit(){
+  if(!iconEditKey) return;
+  if(!S.settings.iconOverrides) S.settings.iconOverrides={};
+  if(iconEditVal) S.settings.iconOverrides[iconEditKey]={type:iconEditType, value:iconEditVal};
+  else delete S.settings.iconOverrides[iconEditKey];
+  saveState(); closeOverlay("overlayIconEdit"); applyIconOverrides(); renderIconGrid(); toast("图标已更换");
+}
+function resetIconEdit(){ iconEditVal=""; iconEditType="emoji"; $("iconEditEmoji").value=""; updateIconEditPreview(); }
+function setSettingLive(key,val){
+  const v=String(val==null?"":val);
+  S.settings[key]=v; saveState();
+  if(key==="anniv") updateAnniv();
+  if(key==="myName"||key==="taName"){
+    if($("profileName")) $("profileName").textContent=S.settings.taName||"星回";
+    if($("clockName")) $("clockName").textContent=S.settings.taName||"星回";
+  }
+  if(key==="myBio"&&$("profileBio")) $("profileBio").textContent=v||S.settings.bio1||"";
+  if(key==="annivTitle"&&$("annivLabel")) $("annivLabel").textContent=v||"纪念日";
+  if(key==="chatBlur"||key==="hideSend") renderChatAll();
+}
+function clearSettingImage(key){
+  S.settings[key]="";
+  if(key==="pageWall"){ S.settings.profileCover=""; S.settings.homeCover=""; }
+  saveState(); renderProfileCommon(); renderChatAll(); renderBeautifyPage(); refreshDynamicPages(); renderSettingsSummary(); toast("已清除");
+}
+function toggleSwapAvatars(){
+  S.settings.swapAvatars=!S.settings.swapAvatars; saveState();
+  renderProfileCommon(); renderBeautifyPage();
+}
+function renderCallBg(){
+  const st=S.settings, cp=$("pageCall"), pill=$("callPill");
+  if(cp){
+    cp.style.backgroundImage = st.callBg ? 'linear-gradient(rgba(16,16,22,.55),rgba(16,16,22,.78)),url("'+st.callBg.replace(/"/g,'%22')+'")' : "";
+    cp.style.backgroundSize = st.callBg ? "cover" : "";
+    cp.style.backgroundPosition = st.callBg ? "center" : "";
+  }
+  if(pill){
+    pill.style.backgroundImage = st.callMiniBg ? 'linear-gradient(rgba(15,15,20,.55),rgba(15,15,20,.6)),url("'+st.callMiniBg.replace(/"/g,'%22')+'")' : "";
+    pill.style.backgroundSize = st.callMiniBg ? "cover" : "";
+  }
+}
+function applyUserCssStyle(css){
+  let el=document.getElementById("userCss");
+  if(!el){ el=document.createElement("style"); el.id="userCss"; document.head.appendChild(el); }
+  el.textContent=String(css||"").replace(/<\/style/gi,"<\\/style");
+}
+function previewUserCss(){
+  let el=document.getElementById("previewCss");
+  if(!el){ el=document.createElement("style"); el.id="previewCss"; document.head.appendChild(el); }
+  el.textContent=String(($("bfCss")&&$("bfCss").value)||"").replace(/<\/style/gi,"<\\/style");
+}
+function applyCustomCss(){
+  const css=($("bfCss")&&$("bfCss").value)||"";
+  S.settings.customCss=css; saveState(); applyUserCssStyle(css); previewUserCss();
+  toast(css.trim()?"CSS 已应用 ✨":"已清空 CSS");
+}
+function clearCustomCss(){
+  S.settings.customCss=""; saveState(); if($("bfCss")) $("bfCss").value=""; applyUserCssStyle(""); previewUserCss(); toast("已清除自定义 CSS");
+}
+function applyChatFontStyle(url){
+  let el=document.getElementById("fontStyle");
+  if(!el){ el=document.createElement("style"); el.id="fontStyle"; document.head.appendChild(el); }
+  if(!url){ el.textContent=""; return; }
+  el.textContent='@font-face{font-family:"ZikaUserFont";src:url("'+url.replace(/"/g,'%22')+'");font-display:swap} body,button,input,textarea,select{font-family:"ZikaUserFont",-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif !important}';
+}
+function applyChatFont(){
+  const url=($("bfFontUrl")&&$("bfFontUrl").value.trim())||"";
+  if(!url){ toast("先填入字体链接吧"); return; }
+  S.settings.chatFontUrl=url; saveState(); applyChatFontStyle(url);
+  if($("bfFontStatus")) $("bfFontStatus").textContent="字体已生效，全站文字已更换";
+  if(document.fonts && document.fonts.load){ document.fonts.load('16px "ZikaUserFont"').catch(()=>{}); }
+  toast("字体已应用 ✨");
+}
+function resetChatFont(){
+  S.settings.chatFontUrl=""; saveState(); if($("bfFontUrl")) $("bfFontUrl").value="";
+  if($("bfFontStatus")) $("bfFontStatus").textContent="已恢复默认字体";
+  applyChatFontStyle(""); toast("已恢复默认字体");
 }
 function resetAll(){
   if(!confirm("确定恢复到最开始的默认样子吗？字卡库和收藏也会回到初始状态。")) return;
@@ -1312,7 +1830,7 @@ const APP_RENDER={
       const on=cur===s.id;
       return '<div class="simple-row"><div><b>'+esc(s.title)+'</b><small>'+esc(s.sub)+'</small></div><button class="simple-pill '+(on?"on":"")+'" onclick="playSong(\''+s.id+'\')">'+(on?"播放中 ♪":"播放")+'</button></div>';
     }).join("");
-    $("simpleActions").innerHTML='<div class="simple-list">'+rows+'</div>'+(cur?'<button class="btn light" onclick="playSong(\''+cur+'\')">停止播放</button>':"");
+    $("simpleActions").innerHTML='<div class="simple-list">'+rows+'</div><button class="btn light" onclick="openListenInvite()">💞 邀请 TA 一起听</button>'+(cur?'<button class="btn light" onclick="playSong(\''+cur+'\')">停止播放</button>':"");
   }
 };
 function phoneBack(){ phoneApp=null; openSimple("phone"); }
@@ -1394,14 +1912,15 @@ function renderChatMessages(){
     const me=m.role==="me";
     const av = me ? st.myAvatar : st.taAvatar;
     let inner="";
+    const dirCls = me ? "message message-sent" : "message message-received";
     if(m.type==="image"){
-      inner='<div class="c-bubble image"><img src="'+esc(m.text)+'" alt=""></div>';
+      inner='<div class="c-bubble image '+dirCls+'"><img src="'+esc(m.text)+'" alt=""></div>';
     } else if(m.type==="sticker"){
-      inner='<div class="c-bubble sticker">'+esc(m.text)+'</div>';
+      inner='<div class="c-bubble sticker '+dirCls+'">'+esc(m.text)+'</div>';
     } else if(m.type==="transfer"){
-      inner='<div class="c-bubble transfer"><span class="ti">¥</span><div><b>转账</b><small>'+esc(m.text)+'</small></div></div>';
+      inner='<div class="c-bubble transfer '+dirCls+'"><span class="ti">¥</span><div><b>转账</b><small>'+esc(m.text)+'</small></div></div>';
     } else {
-      inner='<div class="c-bubble">'+esc(m.text)+'</div>';
+      inner='<div class="c-bubble '+dirCls+'">'+esc(m.text)+'</div>';
     }
     return '<div class="chat-row '+(me?"me":"ta")+'">'+
       '<div class="c-av">'+(av?'<img src="'+esc(av)+'" alt="">':avatarSvg())+'</div>'+
@@ -1605,8 +2124,194 @@ function confirmQuestion(){
   }
 }
 
+
+
+/* ===== 一起听邀请 ===== */
+function openListenInvite(){
+  const st=S.settings; const ov=$("overlayListen"); if(!ov) return;
+  ov.style.backgroundImage = st.listenBg ? 'linear-gradient(rgba(18,18,28,.42),rgba(18,18,28,.56)),url("'+st.listenBg.replace(/"/g,'%22')+'")' : 'linear-gradient(160deg,#5a5f8a,#c99bb7)';
+  const a=$("listenAvA"), b=$("listenAvB");
+  a.innerHTML = st.taAvatar ? '<img src="'+esc(st.taAvatar)+'" alt="">' : avatarSvg();
+  b.innerHTML = st.myAvatar ? '<img src="'+esc(st.myAvatar)+'" alt="">' : avatarSvg();
+  const song=SONGS.find(x=>x.id===st.musicCurrent) || SONGS[0];
+  $("listenTitle").textContent=(st.taName||"TA")+" 邀请你一起听";
+  $("listenSong").textContent="《"+song.title+"》";
+  openOverlay("overlayListen");
+}
+function acceptListenInvite(){
+  closeOverlay("overlayListen");
+  toast("已接受邀请，正在和 TA 一起听 ♪");
+}
+
+/* ===== 信箱页逻辑 ===== */
+let mailTab="in", mailReplyTo=null;
+function nowStr(){ const d=new Date(); const p=n=>String(n).padStart(2,"0"); return (d.getMonth()+1)+"."+d.getDate()+" "+p(d.getHours())+":"+p(d.getMinutes()); }
+function renderMailBadge(){
+  const unread = S.letters.filter(l=>l.dir==="in"&&!l.read).length;
+  const b=$("mailBadge"); if(b){ b.textContent=unread; b.classList.toggle("hide",unread<=0); }
+  const u=$("mailUnread"); if(u){ u.textContent=unread; u.style.display=unread>0?"inline-flex":"none"; }
+}
+function openMail(){ mailTab="in"; renderMailPage(); $("pageMail").classList.add("show"); }
+function closeMail(){ $("pageMail").classList.remove("show"); renderMailBadge(); }
+function setMailTab(t){ mailTab=t; renderMailPage(); }
+function renderMailPage(){
+  renderMailBadge();
+  $("mailTabIn").classList.toggle("on",mailTab==="in");
+  $("mailTabOut").classList.toggle("on",mailTab==="out");
+  const list = S.letters.filter(l=>l.dir===mailTab).sort((a,b)=>(b.id||"").localeCompare(a.id||""));
+  const box=$("mailList");
+  if(!list.length){ box.innerHTML='<div class="mail-empty">这里还空空的<br>点右下角写一封信给 TA 吧</div>'; return; }
+  box.innerHTML = list.map(l=>'<div class="letter-card '+(l.dir==="in"&&!l.read?"unread":"")+'" onclick="readLetter(\''+l.id+'\')">'+
+    '<div class="letter-top"><span class="letter-tag '+(l.dir==="in"?"reply":"")+'">'+(l.dir==="in"?"来信":"回信")+'</span><span class="letter-time">'+esc(l.time||"")+'</span></div>'+
+    '<div class="letter-title">'+esc(l.title||"一封信")+'</div>'+
+    '<div class="letter-ex">'+esc(l.body||"")+'</div>'+
+    '<div class="letter-foot"><span><span class="dot"></span>'+(l.dir==="in"&&!l.read?"未读":"已读")+'</span><span>查看 ›</span></div></div>').join("");
+}
+function readLetter(id){
+  const l = S.letters.find(x=>x.id===id); if(!l) return;
+  l.read=true; saveState(); renderMailPage();
+  openAskSheet(l.title||"信件", '<div style="font-size:12px;color:#999;margin-bottom:10px">'+esc(l.time||"")+'</div><div style="font-size:13px;line-height:1.9;color:#333;white-space:pre-wrap">'+esc(l.body||"")+'</div><button class="btn" style="margin-top:14px" onclick="closeAsk();openLetterCompose(\''+l.id+'\')">回复这封信</button>');
+}
+function openLetterCompose(replyId){
+  closeAsk(); mailReplyTo=replyId||null;
+  openAskSheet("写一封信", '<div class="field"><label>写给</label><input class="inp" id="letterTo" value="'+esc(S.settings.taName||"星回")+'"></div><div class="field"><label>想说的话</label><textarea class="inp" id="letterBody" style="min-height:130px;resize:none;line-height:1.7" placeholder="写下想对 TA 说的话…"></textarea></div><button class="btn accent" onclick="sendLetter()">寄出这封信</button>');
+  setTimeout(()=>{ if($("letterBody")) $("letterBody").focus(); },100);
+}
+function sendLetter(){
+  const body=($("letterBody").value||"").trim(); if(!body){ toast("写点什么再寄出去吧"); return; }
+  const to=($("letterTo").value||S.settings.taName||"星回").trim();
+  const me=S.settings.myName||"宝宝";
+  S.letters.unshift({id:"l"+Date.now(),dir:"out",title:me+"寄给"+to,body,time:nowStr(),read:true});
+  saveState(); closeAsk(); mailTab="out"; renderMailPage(); toast("信已经寄出去啦 💌");
+  const kw=body.slice(0,12); const card=pickCard(kw)||pickCard("");
+  setTimeout(()=>{
+    S.letters.unshift({id:"l"+(Date.now()+1),dir:"in",title:to+"回复了"+me,body:card?card.text:"信收到了。我会一直陪着你。",time:nowStr(),read:false});
+    saveState(); renderMailBadge(); if($("pageMail").classList.contains("show")) renderMailPage();
+    toast("TA 回信啦，去信箱看看");
+  },1300);
+}
+
+/* ===== icity 日记页逻辑 ===== */
+let diaryTab="feed";
+function openDiaryPage(){ diaryTab="feed"; renderDiaryPage(); $("pageDiary").classList.add("show"); }
+function closeDiaryPage(){ $("pageDiary").classList.remove("show"); }
+function setDiaryTab(t){ diaryTab=t; renderDiaryPage(); }
+function fmtDiaryDate(){ const d=new Date(); const w=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"][d.getDay()]; return (d.getMonth()+1)+"月"+d.getDate()+"日 · "+w; }
+function renderDiaryPage(){
+  const mys=S.settings.myName||"宝宝", tas=S.settings.taName||"星回";
+  const paneMap={feed:"diaryFeed",post:"diaryPublish",mine:"diaryMine"};
+  ["feed","post","mine"].forEach(t=>{ const el=$(paneMap[t]); if(el) el.style.display = diaryTab===t ? "block" : "none"; const b=$("diaryTab"+t.charAt(0).toUpperCase()+t.slice(1)); if(b) b.classList.toggle("on",diaryTab===t); });
+  const bell=$("diaryBellCount"); if(bell) bell.textContent=S.diaries.length;
+  if(diaryTab==="feed"){
+    $("diaryFeed").innerHTML = S.diaries.map(d=>{
+      const av = d.avatar==="me" ? S.settings.myAvatar : S.settings.taAvatar;
+      const avHtml = av ? '<img src="'+esc(av)+'" alt="">' : avatarSvg();
+      const dateStr = d.date || fmtDiaryDate().split(" · ")[0];
+      return '<div class="diary-card"><div class="diary-top"><div class="diary-av">'+avHtml+'</div><div><div class="diary-who">'+esc(d.author||tas)+'</div><div class="diary-handle">'+esc(d.handle||("@"+tas))+'</div></div><div class="diary-date">'+esc(dateStr)+'<br>'+esc(d.time||"")+'</div></div>'+
+        '<div class="diary-text">'+esc(d.text||"")+'</div><div class="diary-foot"><span>'+esc(d.time||"刚刚")+'</span><button onclick="diaryMenu(\''+d.id+'\')" aria-label="更多">⋮</button></div></div>';
+    }).join("") || '<div class="mail-empty">还没有日记，去「发布」写一篇吧。</div>';
+  } else if(diaryTab==="post"){
+    const myAv=S.settings.myAvatar;
+    $("diaryPostAvatar").innerHTML = myAv?'<img src="'+esc(myAv)+'" alt="">':avatarSvg();
+    const taAv=S.settings.taAvatar;
+    $("diaryTaAvatar").innerHTML = taAv?'<img src="'+esc(taAv)+'" alt="">':avatarSvg();
+    $("diaryTaName").textContent=tas;
+  } else {
+    const myAv=S.settings.myAvatar; const mine=S.diaries.filter(d=>d.avatar==="me"||d.author===mys||d.author==="我");
+    $("diaryMine").innerHTML = '<div class="diary-card" style="text-align:center"><div class="diary-av" style="width:62px;height:62px;margin:0 auto 10px">'+(myAv?'<img src="'+esc(myAv)+'" alt="">':avatarSvg())+'</div><div class="diary-who" style="font-size:15px">'+esc(mys)+'</div><div class="diary-handle">@'+esc(mys)+' · 已写 '+mine.length+' 篇日记</div><button class="btn" style="margin-top:12px" onclick="closeDiaryPage();openBeautify()">去美化我的资料</button></div>'+
+      mine.map(d=>'<div class="diary-card"><div class="diary-handle">'+esc(d.date||"")+' '+esc(d.time||"")+'</div><div class="diary-text" style="margin-top:6px">'+esc(d.text||"")+'</div></div>').join("");
+  }
+}
+function publishDiary(){
+  const txt=($("diaryPostInput").value||"").trim(); if(!txt){ toast("写点什么再发布吧"); return; }
+  const d=new Date(); const p=n=>String(n).padStart(2,"0");
+  S.diaries.unshift({id:"d"+Date.now(),author:S.settings.myName||"我",handle:"@"+(S.settings.myName||"我"),text:txt,date:(d.getMonth()+1)+"月"+d.getDate()+"日",time:p(d.getHours())+":"+p(d.getMinutes()),avatar:"me"});
+  saveState(); $("diaryPostInput").value=""; diaryTab="feed"; renderDiaryPage(); toast("日记已发布 ✍️");
+}
+function diaryMenu(id){
+  openAskSheet("这条日记", '<div style="font-size:12px;color:#999;margin-bottom:12px">要删除这条日记吗？</div><button class="btn" onclick="deleteDiary(\''+id+'\')">删除</button><button class="btn accent" style="margin-top:8px" onclick="closeAsk()">先留着</button>');
+}
+function deleteDiary(id){ S.diaries=S.diaries.filter(x=>x.id!==id); saveState(); closeAsk(); renderDiaryPage(); toast("已删除"); }
+function diaryStatsToast(){ toast("icity 日记 · 一共 "+S.diaries.length+" 篇啦 📖"); }
+
+/* ===== 朋友圈页逻辑 ===== */
+function openMomentsPage(){ $("pageMoments").classList.add("show"); renderMomentsPage(); }
+function closeMomentsPage(){ $("pageMoments").classList.remove("show"); }
+function refreshDynamicPages(){ ["pageMoments","pageDiary","pageMail","pageShop"].forEach(id=>{ const el=$(id); if(el&&el.classList.contains("show")){ if(id==="pageMoments") renderMomentsPage(); else if(id==="pageDiary") renderDiaryPage(); else if(id==="pageMail") renderMailPage(); else if(id==="pageShop") renderShopPage(); } }); }
+function allMomentList(){
+  const mine=S.moments.map(m=>({id:m.id,time:m.time||"刚刚",text:m.text,likes:(m.likes||0)+(S.momentsLikes.includes(m.id)?1:0),comments:m.comments||[],mine:true,author:S.settings.myName||"我"}));
+  const base=BASE_MOMENTS.map(m=>({id:m.id,time:m.time,text:m.text,likes:(m.likes||0)+(S.momentsLikes.includes(m.id)?1:0),comments:m.comments||[],mine:false,author:S.settings.taName||"星回"}));
+  return mine.concat(base);
+}
+function renderMomentsPage(){
+  const st=S.settings; const cover=st.momentsCover||"";
+  const cv=$("momentsCover"); cv.style.backgroundImage = cover ? 'url("'+cover+'")' : '';
+  const av=$("momentsAvatar"); av.innerHTML = st.myAvatar ? '<img src="'+esc(st.myAvatar)+'" alt="">' : avatarSvg();
+  $("momentsName").textContent=st.myName||"我";
+  $("momentsSig").textContent=st.momentsBio||"记录生活的点滴";
+  $("momentsFeed").innerHTML = allMomentList().map(m=>{
+    const liked=S.momentsLikes.includes(m.id);
+    const cms=(m.comments||[]).map(c=>'<div>'+esc(c)+'</div>').join("");
+    return '<div class="moment-card"><div class="moment-head"><span>'+esc(m.author||"")+'</span><span>'+esc(m.time||"刚刚")+'</span></div><div class="moment-text">'+esc(m.text||"")+'</div>'+
+      '<div class="moment-actions"><button class="minibtn'+(liked?" on":"")+'" onclick="toggleMomentLike(\''+m.id+'\')">♥ '+m.likes+'</button><input class="moment-input-sm" id="pmc_'+m.id+'" placeholder="写评论…"><button class="minibtn" onclick="commentMomentPage(\''+m.id+'\')">发送</button></div>'+
+      (cms?'<div class="moment-cm">'+cms+'</div>':'')+'</div>';
+  }).join("");
+}
+function postMomentPage(){
+  const txt=($("pmInput").value||"").trim(); if(!txt){ toast("写点什么再发表吧"); return; }
+  S.moments.unshift({id:"u"+Date.now(),text:txt,time:"刚刚",likes:0,comments:[]});
+  saveState(); $("pmInput").value=""; renderMomentsPage(); toast("已发表到朋友圈");
+}
+function commentMomentPage(id){
+  const inp=$("pmc_"+id); if(!inp) return; const txt=(inp.value||"").trim(); if(!txt){ toast("先写评论吧"); return; }
+  const name=S.settings.myName||"我";
+  if(id.startsWith("b")){ const m=BASE_MOMENTS.find(x=>x.id===id); if(m){ m.comments=(m.comments||[]).concat(name+"："+txt); } }
+  else { const m=S.moments.find(x=>x.id===id); if(m){ m.comments=(m.comments||[]).concat(name+"："+txt); } }
+  saveState(); renderMomentsPage(); toast("评论成功");
+}
+
+/* ===== 商店页逻辑 ===== */
+let shopTab="buy";
+function openShopPage(){ shopTab="buy"; renderShopPage(); $("pageShop").classList.add("show"); }
+function closeShopPage(){ $("pageShop").classList.remove("show"); }
+function setShopTab(t){ shopTab=t; renderShopPage(); }
+function renderShopPage(){
+  $("shopTabBuy").classList.toggle("on",shopTab==="buy");
+  $("shopTabOrders").classList.toggle("on",shopTab==="orders");
+  const box=$("shopBody");
+  if(shopTab==="buy"){
+    const wishes=S.wishes||[];
+    box.innerHTML='<div class="shop-coins"><span>我的星星币</span><b>🪙 '+S.coins+'</b></div>'+
+      GOODS.map(g=>'<div class="shop-item"><span class="emo">'+g.emoji+'</span><div style="flex:1"><div class="nm">'+esc(g.name)+'</div><div class="ds">'+esc(g.desc)+'</div></div><div style="text-align:right"><div style="font-size:11.5px;font-weight:600;margin-bottom:5px">🪙 '+g.price+'</div><button class="minibtn" onclick="buyGoodPage(\''+g.id+'\')">兑换</button></div></div>').join("")+
+      '<div class="shop-coins" style="margin-top:14px;display:block"><div style="font-weight:600;margin-bottom:6px">我的心愿单</div>'+(wishes.length?wishes.map((w,i)=>'<div class="shop-order" style="box-shadow:none;padding:8px 0;margin:0;border-bottom:1px solid #f2f2f5"><span>'+esc(w)+'</span><button class="minibtn" onclick="delShopWish('+i+')">删</button></div>').join(""):'<div class="ds">还没有心愿，点右下角＋添加吧。</div>')+'</div>';
+  } else {
+    if(!S.orders.length){ box.innerHTML='<div class="mail-empty">还没有订单<br>去「购物」兑换第一件小礼物吧</div>'; return; }
+    box.innerHTML=S.orders.map(o=>'<div class="shop-order"><div><div style="font-size:12.5px;font-weight:600">'+esc(o.name||"心愿")+'</div><div class="ds">'+esc(o.time||"刚刚")+' · 🪙 '+esc(String(o.price||0))+'</div></div><span class="st">'+esc(o.status||"已完成")+'</span></div>').join("");
+  }
+}
+function buyGoodPage(id){
+  const g=GOODS.find(x=>x.id===id); if(!g) return;
+  if(S.coins<g.price){ toast("星星币不够啦，多陪陪TA赚一点吧"); return; }
+  S.coins-=g.price; S.bag=S.bag||{}; S.bag[id]=(S.bag[id]||0)+1;
+  S.orders.unshift({id:"o"+Date.now(),name:g.name,price:g.price,time:"刚刚",status:"已兑换"});
+  saveState(); renderShopPage(); toast("已兑换「"+g.name+"」🎉");
+}
+function openShopAdd(){
+  openAskSheet("添加心愿", '<div class="field"><label>想要什么小礼物？</label><input class="inp" id="wishInput" placeholder="比如：一起看一场电影"></div><button class="btn accent" onclick="confirmShopWish()">加进心愿单</button>');
+  setTimeout(()=>{ if($("wishInput")) $("wishInput").focus(); },100);
+}
+function confirmShopWish(){
+  const v=($("wishInput").value||"").trim(); if(!v){ toast("先写下心愿吧"); return; }
+  S.wishes=(S.wishes||[]).concat(v); saveState(); closeAsk(); shopTab="buy"; renderShopPage(); toast("已经加进心愿单啦");
+}
+function delShopWish(i){ if(!S.wishes) return; S.wishes.splice(i,1); saveState(); renderShopPage(); }
+
 /* ===== 初始化 ===== */
 renderAll();
+renderMailBadge();
+applyUserCssStyle(S.settings.customCss||"");
+applyChatFontStyle(S.settings.chatFontUrl||"");
+if($("bfCss")) $("bfCss").addEventListener("input", previewUserCss);
 setInterval(()=>{ updateClock(); updateRpg(); }, 1000);
 // 点击遮罩关闭弹层
 document.querySelectorAll(".overlay").forEach(ov=>{
@@ -1616,7 +2321,7 @@ document.querySelectorAll(".overlay").forEach(ov=>{
 let touchX=0, touchY=0;
 document.addEventListener("touchstart",e=>{ touchX=e.touches[0].clientX; touchY=e.touches[0].clientY; },{passive:true});
 document.addEventListener("touchend",e=>{
-  if(document.querySelector(".overlay.show")||document.querySelector(".simple-modal.show")) return;
+  if(document.querySelector(".overlay.show")||document.querySelector(".simple-modal.show")||document.querySelector(".full-page.show")||document.querySelector(".chat-page.show")) return;
   const dx=e.changedTouches[0].clientX-touchX, dy=e.changedTouches[0].clientY-touchY;
   if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.6){
     if(dx<0) go("home"); else go("profile");
