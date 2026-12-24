@@ -5258,6 +5258,33 @@ border-radius:12px;
 .tp-send-btn, .ss-send-btn, .pomo-send-btn { display:block; margin:10px auto 0; font-size:12px; color:var(--ink-soft,#888); background:none; border:1px solid rgba(0,0,0,.12); border-radius:20px; padding:4px 12px; }
 .tp-status { transition: opacity .4s; }
 .tp-status.fade { opacity: 0; }
+.tp-timeline { position: relative; margin-top: 16px; padding-left: 38px; }
+.tp-timeline::before { content:''; position:absolute; left:14px; top:10px; bottom:10px; width:1px; background:linear-gradient(rgba(232,136,136,.32), rgba(120,150,220,.24)); }
+.tp-day { position: relative; margin-bottom: 16px; }
+.tp-date-label { position: absolute; left: -38px; top: 0; font-size: 12px; color: #b78a9a; background: #f7eef1; border-radius: 12px; padding: 3px 9px; white-space: nowrap; }
+.tp-event { position: relative; margin-bottom: 14px; }
+.tp-event::before { content:''; position:absolute; left:-34px; top:24px; width:11px; height:11px; border-radius:50%; background:#fff; border:2px solid #8aa6d8; }
+.tp-loc, .tp-snap { margin-bottom:0; padding:15px 14px; border-radius:18px; background:rgba(255,255,255,.88); box-shadow:0 8px 24px rgba(20,24,30,.08); }
+.tp-loc-top { display:flex; align-items:center; gap:8px; color:#9aa0aa; font-size:13px; }
+.tp-loc-place { font-weight:600; color:#5f83b8; }
+.tp-loc-action { margin-top:4px; font-size:19px; font-weight:700; color:#6b8fb8; line-height:1.35; }
+.tp-loc-time { display:inline-block; margin-top:10px; font-size:12px; color:#9aa0aa; background:rgba(0,0,0,.05); border-radius:12px; padding:4px 10px; }
+.tp-loc-av { margin-left:auto; width:44px; height:44px; border-radius:14px; overflow:hidden; flex-shrink:0; }
+.tp-loc-av img, .tp-snap-av img { width:100%; height:100%; object-fit:cover; display:block; }
+.tp-snap-head { display:flex; align-items:center; gap:9px; color:#9aa0aa; font-size:13px; margin-bottom:12px; }
+.tp-snap-icon { width:34px; height:34px; border-radius:12px; background:rgba(0,0,0,.05); display:flex; align-items:center; justify-content:center; color:#9aa0aa; flex-shrink:0; }
+.tp-snap-msgs { display:flex; flex-direction:column; gap:10px; }
+.tp-snap-msg { display:flex; gap:8px; align-items:flex-end; max-width:82%; }
+.tp-snap-msg.out { align-self:flex-end; flex-direction:row-reverse; }
+.tp-snap-av { width:28px; height:28px; border-radius:10px; overflow:hidden; flex-shrink:0; }
+.tp-snap-bubble { padding:9px 12px; border-radius:14px; font-size:13px; line-height:1.45; word-break:break-word; background:rgba(0,0,0,.06); color:#222; }
+.tp-snap-msg.out .tp-snap-bubble { background:#2f80ed; color:#fff; }
+.tp-snap-bubble img { max-width:80px; max-height:80px; border-radius:8px; display:block; }
+.tp-quote { margin-top:12px; padding:10px 12px; border-left:3px solid #8aa6d8; background:rgba(138,166,216,.08); border-radius:0 12px 12px 0; font-size:14px; line-height:1.6; color:#222; }
+.tp-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.tp-chip { font-size:12px; color:#9aa0aa; background:rgba(0,0,0,.05); border-radius:14px; padding:5px 10px; }
+.tp-timeline-empty { font-size:13px; color:#9aa0aa; text-align:center; padding:18px 0; }
+.tp-body { padding-left:20px; padding-right:14px; }
 .ss-trace { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
 .ss-trace::after { content:''; position:absolute; top:-50%; left:-60%; width:60%; height:200%; background:linear-gradient(90deg, transparent, rgba(255,200,160,.55), transparent); transform:rotate(18deg); animation: ssTrace 1.5s ease-out; }
 @keyframes ssTrace { 0%{ left:-60%; opacity:0; } 30%{ opacity:1; } 100%{ left:120%; opacity:0; } }
@@ -7396,6 +7423,16 @@ radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), rgba(255,255,255,.1
 .tp-refresh { border-color:var(--dark-border-12); }
 .tp-dot { background:rgba(255,255,255,.14); }
 .tp-knock-area { background:var(--static-bg); color:#bbb; }
+.tp-loc, .tp-snap { background:var(--dark-card-97); box-shadow:0 8px 24px rgba(0,0,0,.35); }
+.tp-date-label { background:rgba(255,255,255,.08); color:#c99fab; }
+.tp-event::before { background:var(--dark-card); border-color:#8aa6d8; }
+.tp-loc-place, .tp-loc-action { color:#9db9df; }
+.tp-loc-time, .tp-chip { background:rgba(255,255,255,.08); color:#aaa; }
+.tp-snap-head, .tp-snap-icon { color:#aaa; }
+.tp-snap-icon { background:rgba(255,255,255,.07); }
+.tp-snap-bubble { background:rgba(255,255,255,.08); color:#eee; }
+.tp-snap-msg.out .tp-snap-bubble { background:#2f80ed; }
+.tp-quote { background:rgba(138,166,216,.12); color:#eee; }
 .water-bar, .piggy-bar, .pg-bar { background:rgba(255,255,255,.1); }
 .water-minus { background:var(--dark-hover); color:#ccc; }
 .water-week { background:rgba(30,30,30,.6); }
@@ -52737,7 +52774,8 @@ persistSnap(arr);
 }
 function avHtml(data, cls) {
 const c = cls || 'feed-av';
-return data
+const valid = typeof data === 'string' && /^(data:image\/|https?:\/\/)/.test(data);
+return valid
 ? '<div class="' + c + '"><img src="' + attrEsc(data) + '" alt=""></div>'
 : '<div class="' + c + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg></div>';
 }
@@ -56681,8 +56719,90 @@ tpPage.innerHTML =
 '<div class="tp-card glass"><div class="tp-label">TA 此刻</div><div class="tp-status" id="tp-status">…</div><button class="tp-refresh" id="tp-refresh">换一个</button></div>' +
 '<div class="tp-card glass"><div class="tp-label">' + (window.taFit ? window.taFit('敲三下 · 看他回不回') : '敲三下 · 看他回不回') + '</div><div class="tp-knock" id="tp-knock"><span class="tp-dot"></span><span class="tp-dot"></span><span class="tp-dot"></span></div><div class="tp-hint" id="tp-hint">长按下方 · 凑三下敲桌面</div><div class="tp-knock-area" id="tp-knock-area">长按这里</div></div>' +
 '<div class="tp-manage"><button class="tp-add" id="tp-add">+ 添加状态字卡</button><button class="tp-send-btn" id="tp-send">发到聊天：开</button></div>' +
+'<div id="tp-timeline" class="tp-timeline"></div>' +
 '</div>';
 host.appendChild(tpPage);
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function attrEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function tpValidAv(v) { return typeof v === 'string' && !!v && /^(data:image\/|https?:\/\/)/.test(v); }
+function tpAvatarHtml(v, cls) { return tpValidAv(v) ? '<div class="' + cls + '"><img src="' + attrEsc(v) + '" alt=""></div>' : ''; }
+function tpMsgIsOut(m) { return m.side === 'out' || m.by === 'me' || m.role === 'me'; }
+function tpMsgText(m) {
+  if (!m || m.retracted) return '';
+  if (m.type === 'voice') return '语音消息';
+  if (m.type === 'sticker' || m.type === 'image') return m.text || '';
+  if (m.parts && m.parts.length) return m.parts.filter(p => p && p.k === 'text').map(p => p.v).join(' ');
+  return m.text || '';
+}
+function tpMsgImgs(m) {
+  if (!m) return [];
+  if (m.type === 'sticker' || m.type === 'image') return m.text ? [m.text] : [];
+  if (m.parts && m.parts.length) return m.parts.filter(p => p && p.k === 'img' && p.v).map(p => p.v);
+  return [];
+}
+function tpIsSystemMsg(m) {
+  const text = tpMsgText(m);
+  return m.special || /^TA 更新了|^TA 提醒你来寻踪|^在[^·]+ · [^·]+ · /.test(text);
+}
+function tpReadCheckins() {
+  try {
+    const h = JSON.parse(curStore().get('checkin-history') || '[]');
+    return (Array.isArray(h) ? h : []).filter(x => x && (x.place || x.action)).map(x => ({ kind: 'loc', ts: x.ts || Date.now(), t: x.t || '', place: x.place || '', action: x.action || '', msg: x.msg || '' }));
+  } catch (e) { return []; }
+}
+function tpReadSnapshot() {
+  let msgs = [];
+  try { msgs = window.getChatMsgs ? window.getChatMsgs() : JSON.parse(curStore().get('chat-msgs') || '[]'); } catch (e) {}
+  if (!Array.isArray(msgs)) msgs = [];
+  const valid = msgs.filter(m => m && !m.retracted && !tpIsSystemMsg(m) && (tpMsgText(m) || tpMsgImgs(m).length));
+  if (!valid.length) return null;
+  const last = valid.slice(-3);
+  const taLast = [...valid].reverse().find(m => !tpMsgIsOut(m) && tpMsgText(m));
+  const lastText = tpMsgText(last[last.length - 1]);
+  const quoteText = taLast && tpMsgText(taLast) !== lastText ? tpMsgText(taLast) : '';
+  return { kind: 'snap', ts: last[last.length - 1].ts || Date.now(), msgs: last, quote: quoteText };
+}
+function tpDay(ts) { const d = new Date(ts); return String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); }
+function tpHM(ts) { const d = new Date(ts); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function tpLocHtml(ev) {
+  const av = tpAvatarHtml(curStore().get('avatar-partner'), 'tp-loc-av');
+  return '<div class="tp-card glass tp-loc"><div class="tp-loc-top"><span>📍</span><span class="tp-loc-place">' + esc(ev.place || '身边') + '</span>' + av + '</div><div class="tp-loc-action">' + esc(ev.action || ev.msg || '') + '</div><div class="tp-loc-time">' + esc(ev.t || tpHM(ev.ts)) + '</div></div>';
+}
+function tpSnapMsgHtml(m) {
+  const out = tpMsgIsOut(m);
+  const av = tpAvatarHtml(curStore().get(out ? 'avatar-user' : 'avatar-partner'), 'tp-snap-av');
+  const imgs = tpMsgImgs(m).map(u => '<img src="' + attrEsc(u) + '" alt="图片" loading="lazy">').join('');
+  const text = tpMsgText(m);
+  const body = imgs + (text ? '<span>' + esc(text) + '</span>' : '');
+  return '<div class="tp-snap-msg' + (out ? ' out' : '') + '">' + av + '<div class="tp-snap-bubble">' + body + '</div></div>';
+}
+function tpSnapHtml(ev) {
+  const first = ev.msgs[0].ts || ev.ts;
+  const last = ev.msgs[ev.msgs.length - 1].ts || ev.ts;
+  const mins = Math.max(1, Math.round((last - first) / 60000));
+  const head = '<div class="tp-snap-head"><div class="tp-snap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.38 8.38 0 018 8v.5z"/></svg></div><span>TA 截下了你们的一段聊天</span></div>';
+  const msgs = '<div class="tp-snap-msgs">' + ev.msgs.map(tpSnapMsgHtml).join('') + '</div>';
+  const quote = ev.quote ? '<div class="tp-quote">' + esc(ev.quote) + '</div>' : '';
+  const chips = '<div class="tp-chips"><span class="tp-chip">停留 ' + mins + ' 分钟</span><span class="tp-chip">' + tpHM(first) + ' — ' + tpHM(last) + '</span></div>';
+  return '<div class="tp-card glass tp-snap">' + head + msgs + quote + chips + '</div>';
+}
+function tpEventHtml(ev) { return ev.kind === 'loc' ? tpLocHtml(ev) : tpSnapHtml(ev); }
+function tpRenderTimeline() {
+  const host = document.getElementById('tp-timeline');
+  if (!host) return;
+  const events = tpReadCheckins();
+  const snap = tpReadSnapshot();
+  if (snap) events.push(snap);
+  events.sort((a, b) => b.ts - a.ts);
+  if (!events.length) { host.innerHTML = '<div class="tp-timeline-empty">同频记录会慢慢出现在这里</div>'; return; }
+  const days = [];
+  events.forEach(ev => {
+    const day = tpDay(ev.ts);
+    if (!days.length || days[days.length - 1].day !== day) days.push({ day, events: [] });
+    days[days.length - 1].events.push(ev);
+  });
+  host.innerHTML = days.map(d => '<div class="tp-day"><div class="tp-date-label">' + esc(d.day) + '</div>' + d.events.map(ev => '<div class="tp-event">' + tpEventHtml(ev) + '</div>').join('') + '</div>').join('');
+}
 function tpCards() { const s = curStore(); if (!s) return DEF_STATUS.slice(); try { const a = JSON.parse(s.get('tongpin-status') || '[]'); return a.length ? a : DEF_STATUS.slice(); } catch (e) { return DEF_STATUS.slice(); } }
 function tpSave(a) { const s = curStore(); if (s) try { s.set('tongpin-status', JSON.stringify(a)); } catch (e) {} }
 function tpPool() {
@@ -56727,8 +56847,8 @@ let tpFlowTimer = null;
 function tpPickFade() { const el = document.getElementById('tp-status'); if (!el) { tpPick(); return; } el.classList.add('fade'); setTimeout(() => { tpPick(); el.classList.remove('fade'); }, 400); }
 function tpStartFlow() { clearTimeout(tpFlowTimer); const tick = () => { tpPickFade(); tpFlowTimer = setTimeout(tick, 20000 + Math.random() * 20000); }; tpFlowTimer = setTimeout(tick, 20000 + Math.random() * 20000); }
 function tpStopFlow() { clearTimeout(tpFlowTimer); tpFlowTimer = null; }
-new MutationObserver(() => { if (tpPage.hidden) tpStopFlow(); else { tpPick(); tpStartFlow(); } }).observe(tpPage, { attributes: true, attributeFilter: ['hidden'] });
-document.getElementById('tp-refresh').addEventListener('click', () => { if (editingNow()) return; tpPick(); });
+new MutationObserver(() => { if (tpPage.hidden) tpStopFlow(); else { tpPick(); tpRenderTimeline(); tpStartFlow(); } }).observe(tpPage, { attributes: true, attributeFilter: ['hidden'] });
+document.getElementById('tp-refresh').addEventListener('click', () => { if (editingNow()) return; tpPick(); tpRenderTimeline(); });
 onLongPress(document.getElementById('tp-knock-area'), tpKnock, 350);
 document.getElementById('tp-add').addEventListener('click', () => { if (!window.openModal) return; window.openModal('添加状态字卡', '', (v) => { if (v) { const a = tpCards(); a.push(v); tpSave(a); toast('已添加'); } }); });
 function tpSendOn() { const s = curStore(); try { return s.get('tongpin-send-chat') !== '0'; } catch (e) { return true; } }
